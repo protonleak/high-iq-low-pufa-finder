@@ -11,11 +11,7 @@
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0e2619" />
 
-  <!--
-    OPTIONAL FREE VISIT TELEMETRY (uncomment ONE):
-    <script data-goatcounter="https://YOUR-CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR-CLOUDFLARE-TOKEN"}'></script>
-  -->
+  <script data-goatcounter="https://protonleak.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,22 +19,21 @@
 
   <style>
     :root {
-      --bg: #fbfaf6;
-      --surface: #f4f2eb;
-      --surface-hover: #ece9e0;
-      --text: #151a16;
-      --muted: #69675f;
-      --border: #e5e1d6;
-      --border-strong: #d3cec1;
-      --black: #14362a;
-      --black-hover: #1c4636;
-      --radius: 14px;
+      color-scheme: dark;
 
       --page: #0e2619;
       --page-glow: #1a4231;
       --cream: #f3efe4;
       --cream-soft: rgba(243, 239, 228, 0.82);
       --cream-faint: rgba(243, 239, 228, 0.55);
+
+      --text: var(--cream);
+      --muted: rgba(243, 239, 228, 0.6);
+      --border: rgba(243, 239, 228, 0.1);
+      --border-strong: rgba(243, 239, 228, 0.16);
+      --field: rgba(0, 0, 0, 0.16);
+      --accent: #ebe6d8;
+      --radius: 14px;
     }
 
     * {
@@ -47,47 +42,68 @@
 
     body {
       margin: 0;
+      min-height: 100vh;
       font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
       line-height: 1.55;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 1100px 560px at 50% -12%, var(--page-glow) 0%, rgba(26, 66, 49, 0) 70%),
+        var(--page);
+      background-attachment: fixed;
       -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--cream);
+      color: var(--page);
     }
 
     .wrap {
       max-width: 660px;
       margin: 0 auto;
-      padding: 36px 20px 56px;
+      padding: 64px 20px 56px;
     }
 
     header {
-      margin-bottom: 32px;
+      margin-bottom: 36px;
     }
 
     h1 {
       margin: 0 0 12px;
-      font-size: clamp(1.6rem, 4.5vw, 2rem);
+      font-family: "Archivo", "Geist", sans-serif;
+      font-stretch: 125%;
       font-weight: 600;
+      font-size: clamp(1.45rem, 4.4vw, 1.85rem);
       line-height: 1.15;
-      letter-spacing: -0.035em;
+      letter-spacing: -0.03em;
+      color: var(--cream);
     }
 
     .subtitle {
+      max-width: 34em;
       margin: 0;
-      color: #2b2b2b;
-      font-size: 0.96rem;
+      font-family: "Archivo", "Geist", sans-serif;
+      font-stretch: 100%;
+      font-weight: 400;
+      font-size: 1rem;
+      color: var(--cream-soft);
+    }
+
+    .subtitle strong {
+      font-weight: 500;
+      color: var(--cream);
     }
 
     .card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
       margin-bottom: 16px;
+      padding: 24px;
+      border: 1px solid rgba(243, 239, 228, 0.09);
+      border-radius: var(--radius);
+      background: rgba(243, 239, 228, 0.045);
     }
 
     .field {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .field:last-child {
@@ -100,6 +116,10 @@
       gap: 12px;
     }
 
+    .field-row .field {
+      margin-bottom: 0;
+    }
+
     @media (max-width: 540px) {
       .field-row {
         grid-template-columns: 1fr;
@@ -108,9 +128,9 @@
 
     label {
       display: block;
+      margin-bottom: 5px;
       font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 5px;
     }
 
     label .opt {
@@ -125,7 +145,7 @@
       padding: 8px 11px;
       border: 1px solid var(--border-strong);
       border-radius: 8px;
-      background: var(--bg);
+      background: var(--field);
       color: var(--text);
       font: inherit;
       font-size: 0.95rem;
@@ -134,61 +154,43 @@
 
     input[type="text"]::placeholder,
     textarea::placeholder {
-      color: #8c8c8c;
+      color: rgba(243, 239, 228, 0.55);
     }
 
     input[type="text"]:focus,
     select:focus,
     textarea:focus {
       outline: none;
-      border-color: var(--black);
+      border-color: var(--accent);
     }
 
     .primary-btn {
       width: 100%;
       padding: 13px 18px;
-      border: 1px solid var(--black);
+      border: 1px solid rgba(243, 239, 228, 0.22);
       border-radius: 8px;
-      background: var(--black);
-      color: #ffffff;
+      background: rgba(243, 239, 228, 0.13);
+      color: var(--cream);
       font: inherit;
       font-size: 0.98rem;
       font-weight: 500;
       cursor: pointer;
-      transition: background 0.12s ease;
+      transition: background 0.12s ease, border-color 0.12s ease;
     }
 
     .primary-btn:hover {
-      background: var(--black-hover);
-    }
-
-    .secondary-btn {
-      padding: 10px 16px;
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      background: var(--bg);
-      color: var(--text);
-      font: inherit;
-      font-size: 0.88rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: border-color 0.12s ease, background 0.12s ease;
-    }
-
-    .secondary-btn:hover {
-      border-color: var(--black);
-      background: var(--surface-hover);
+      border-color: rgba(243, 239, 228, 0.32);
+      background: rgba(243, 239, 228, 0.19);
     }
 
     .status {
+      display: none;
       margin-top: 10px;
       padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.87rem;
-      background: var(--surface);
       border: 1px solid var(--border-strong);
-      color: var(--text);
-      display: none;
+      border-radius: 8px;
+      background: var(--field);
+      font-size: 0.87rem;
     }
 
     .status.show {
@@ -201,33 +203,28 @@
       border-top: 1px solid var(--border);
     }
 
-    .field-row .field {
-      margin-bottom: 0;
-    }
-
-    .field {
-      margin-bottom: 12px;
-    }
-
-    .ai-icon {
-      width: 20px;
-      height: 20px;
-      flex: none;
-      opacity: 0.85;
-      transition: opacity 0.12s ease;
-    }
-
-    .ai-link:hover .ai-icon {
-      opacity: 1;
-    }
-
-    .subtitle strong {
-      font-weight: 500;
-      color: var(--cream);
+    .ai-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
     }
 
     .ai-link {
       position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--field);
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.12s ease;
+    }
+
+    .ai-link:hover {
+      border-color: var(--accent);
     }
 
     .ai-link::after {
@@ -254,50 +251,16 @@
       transform: translate(-50%, 0);
     }
 
-    .ai-hint {
-      margin: 0 0 10px;
-      font-size: 0.86rem;
-      color: var(--muted);
+    .ai-icon {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      opacity: 0.85;
+      transition: opacity 0.12s ease;
     }
 
-    .ai-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
-      gap: 8px;
-    }
-
-    .ai-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg);
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.87rem;
-      font-weight: 500;
-      transition: border-color 0.12s ease, background 0.12s ease;
-    }
-
-    .ai-link:hover {
-      border-color: var(--black);
-    }
-
-    .arr {
-      color: #9a9a9a;
-      font-weight: 400;
-    }
-
-    a:hover .arr {
-      color: var(--text);
-    }
-
-    .resource-card .arr {
-      display: inline;
-      font-size: inherit;
+    .ai-link:hover .ai-icon {
+      opacity: 1;
     }
 
     details {
@@ -307,8 +270,8 @@
     summary {
       cursor: pointer;
       font-size: 0.85rem;
-      color: var(--muted);
       font-weight: 500;
+      color: var(--muted);
       user-select: none;
     }
 
@@ -317,13 +280,12 @@
     }
 
     .prompt-box {
+      min-height: 180px;
       margin-top: 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.77rem;
       line-height: 1.45;
-      min-height: 180px;
       resize: vertical;
-      background: var(--surface);
     }
 
     .links-strip {
@@ -332,195 +294,18 @@
       flex-wrap: wrap;
       gap: 8px 16px;
       margin-top: 24px;
-      padding: 0 0 4px;
     }
 
     .resource-card {
-      display: block;
-      color: var(--text);
+      color: var(--cream);
+      font-size: 0.92rem;
+      font-weight: 500;
       text-decoration: none;
     }
 
-    .resource-card strong {
-      display: block;
-      font-size: 0.92rem;
-      font-weight: 500;
-      margin-bottom: 2px;
-    }
-
-    .resource-card span {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    footer {
-      text-align: left;
-      color: var(--muted);
-      font-size: 0.82rem;
-      margin-top: 28px;
-    }
-
-    footer a {
-      color: var(--text);
-      text-underline-offset: 2px;
-    }
-
-    dialog {
-      width: min(480px, calc(100% - 32px));
-      padding: 20px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      background: var(--bg);
-      color: var(--text);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14);
-    }
-
-    dialog::backdrop {
-      background: rgba(0, 0, 0, 0.35);
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-
-    .modal-head h2 {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .close-btn {
-      background: none;
-      border: none;
-      font-size: 1.3rem;
-      line-height: 1;
-      color: var(--muted);
-      cursor: pointer;
-      padding: 2px 6px;
-    }
-
-    .close-btn:hover {
-      color: var(--text);
-    }
-
-    .modal-note {
-      margin: 0 0 14px;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .tiny-note {
-      margin: 0;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    /* ── deep green page ─────────────────────── */
-    body {
-      min-height: 100vh;
-      background:
-        radial-gradient(ellipse 1100px 560px at 50% -12%, var(--page-glow) 0%, rgba(26, 66, 49, 0) 70%),
-        var(--page);
-      background-attachment: fixed;
-      color: var(--cream);
-    }
-
-    ::selection {
-      background: var(--cream);
-      color: var(--page);
-    }
-
-    .wrap {
-      padding-top: 64px;
-    }
-
-    header {
-      margin-bottom: 36px;
-    }
-
-    h1 {
-      font-family: "Archivo", "Geist", sans-serif;
-      font-stretch: 125%;
-      font-weight: 600;
-      font-size: clamp(1.45rem, 4.4vw, 1.85rem);
-      letter-spacing: -0.03em;
-      color: var(--cream);
-    }
-
-    .subtitle {
-      font-family: "Archivo", "Geist", sans-serif;
-      font-stretch: 100%;
-      font-weight: 400;
-      color: var(--cream-soft);
-      font-size: 1rem;
-      max-width: 34em;
-    }
-
-    .card,
-    dialog {
-      --text: #f3efe4;
-      --muted: rgba(243, 239, 228, 0.6);
-      --border: rgba(243, 239, 228, 0.1);
-      --border-strong: rgba(243, 239, 228, 0.16);
-      --bg: rgba(0, 0, 0, 0.16);
-      --surface: rgba(0, 0, 0, 0.16);
-      --surface-hover: rgba(243, 239, 228, 0.05);
-      --black: #ebe6d8;
-      --black-hover: #f6f3ea;
-      color-scheme: dark;
-    }
-
-    .card {
-      padding: 24px;
-      background: rgba(243, 239, 228, 0.045);
-      border: 1px solid rgba(243, 239, 228, 0.09);
-      color: var(--text);
-    }
-
-    .card .primary-btn,
-    dialog .primary-btn {
-      background: rgba(243, 239, 228, 0.13);
-      border-color: rgba(243, 239, 228, 0.22);
-      color: var(--cream);
-    }
-
-    .card .primary-btn:hover,
-    dialog .primary-btn:hover {
-      background: rgba(243, 239, 228, 0.19);
-      border-color: rgba(243, 239, 228, 0.32);
-    }
-
-    .card input[type="text"]::placeholder,
-    .card textarea::placeholder,
-    dialog input[type="text"]::placeholder,
-    dialog textarea::placeholder {
-      color: rgba(243, 239, 228, 0.38);
-    }
-
-    .card .arr {
-      color: rgba(243, 239, 228, 0.45);
-    }
-
-    .ai-grid {
-      grid-template-columns: repeat(5, 1fr);
-    }
-
-    .resource-card,
-    .resource-card strong {
-      color: var(--cream);
-    }
-
-    .resource-card .arr {
+    .arr {
       color: var(--cream-faint);
+      font-weight: 400;
     }
 
     .resource-card:hover .arr {
@@ -533,7 +318,15 @@
       align-items: baseline;
       flex-wrap: wrap;
       gap: 8px 16px;
+      margin-top: 28px;
+      font-size: 0.82rem;
       color: var(--cream-faint);
+    }
+
+    footer a {
+      color: var(--cream);
+      text-decoration-color: var(--cream-faint);
+      text-underline-offset: 2px;
     }
 
     .footer-btn {
@@ -552,13 +345,11 @@
       text-decoration-color: var(--cream);
     }
 
-    footer a {
-      color: var(--cream);
-      text-decoration-color: var(--cream-faint);
-    }
-
     dialog {
+      width: min(480px, calc(100% - 32px));
+      padding: 20px;
       border: 1px solid rgba(243, 239, 228, 0.12);
+      border-radius: var(--radius);
       background: #173226;
       color: var(--text);
       box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6);
@@ -573,8 +364,47 @@
       outline-offset: 2px;
     }
 
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      padding: 2px 6px;
+      border: none;
+      background: none;
+      font-size: 1.3rem;
+      line-height: 1;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      color: var(--text);
+    }
+
     .close-btn:focus:not(:focus-visible) {
       outline: none;
+    }
+
+    .modal-note {
+      margin: 0 0 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
   </style>
 </head>
@@ -629,12 +459,9 @@
     </section>
 
     <div class="links-strip">
-      <a class="resource-card" href="https://github.com/protonleak/high-iq-low-pufa-finder/blob/main/matrix.md" target="_blank" rel="noopener noreferrer">
-        <strong>Read the matrix <span class="arr">↗</span></strong>
-      </a>
-      <a class="resource-card" href="https://github.com/protonleak/high-iq-low-pufa-finder" target="_blank" rel="noopener noreferrer">
-        <strong>GitHub <span class="arr">↗</span></strong>
-      </a>
+      <a class="resource-card" href="https://github.com/protonleak/high-iq-low-pufa-finder/blob/main/matrix.md" target="_blank" rel="noopener noreferrer">Read the matrix <span class="arr">↗</span></a>
+      <a id="download-skill" class="resource-card" href="downloads/low-pufa-finder-skill.zip" download title="Upload to Claude, ChatGPT, Gemini, or Codex skills, then just message a location">Download as an agent skill <span class="arr">↓</span></a>
+      <a class="resource-card" href="https://github.com/protonleak/high-iq-low-pufa-finder" target="_blank" rel="noopener noreferrer">GitHub <span class="arr">↗</span></a>
     </div>
 
     <footer>
@@ -644,13 +471,14 @@
   </main>
 
 
-  <dialog id="feedback-modal">
+  <dialog id="feedback-modal" aria-labelledby="fb-title">
     <div class="modal-head">
-      <h2>Feedback &amp; corrections</h2>
+      <h2 id="fb-title">Feedback &amp; corrections</h2>
       <button id="close-feedback" type="button" class="close-btn" aria-label="Close">&times;</button>
     </div>
-    <p id="fb-mode-note" class="modal-note">Opens a pre-filled GitHub Issue on the repo.</p>
+    <p class="modal-note">Submitted anonymously—no login required.</p>
     <form id="feedback-form" class="stack">
+      <input id="fb-botcheck" type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
       <div>
         <label for="fb-category">Topic</label>
         <select id="fb-category" name="category">
@@ -735,9 +563,7 @@ You are a practical, low-PUFA / low-seed-oil restaurant finder. Use the Low-PUFA
   <!-- PROMPT_END -->
 
   <script>
-    // Optional: Paste a free Formspree or Web3Forms endpoint here to submit silently without GitHub login.
-    const FEEDBACK_ENDPOINT = "";
-    const REPO_ISSUES_URL = "https://github.com/protonleak/high-iq-low-pufa-finder/issues/new";
+    const WEB3FORMS_KEY = "a6534541-e87e-4d10-9b67-85876e614f6e";
 
     const locInput = document.getElementById("location");
     const cravingInput = document.getElementById("craving");
@@ -753,18 +579,19 @@ You are a practical, low-PUFA / low-seed-oil restaurant finder. Use the Low-PUFA
       const craving = cravingInput.value.trim();
       const budget = budgetInput.value.trim();
 
+      // Replacer functions keep "$&", "$'" etc. in user input literal.
       return rawTemplate
         .replace(
           "- Location (required): [ENTER ADDRESS, INTERSECTION, NEIGHBORHOOD, OR AIRPORT]",
-          "- Location (required): " + (loc || "[ENTER ADDRESS, INTERSECTION, NEIGHBORHOOD, OR AIRPORT]")
+          function () { return "- Location (required): " + (loc || "[ENTER ADDRESS, INTERSECTION, NEIGHBORHOOD, OR AIRPORT]"); }
         )
         .replace(
           "- Craving / cuisine (optional): [e.g., soup, steak, bakery, anything]",
-          "- Craving / cuisine (optional): " + (craving || "anything")
+          function () { return "- Craving / cuisine (optional): " + (craving || "anything"); }
         )
         .replace(
           "- Budget / walk time (optional): [e.g., under $20, 15 min walk]",
-          "- Budget / walk time (optional): " + (budget || "any")
+          function () { return "- Budget / walk time (optional): " + (budget || "any"); }
         );
     }
 
@@ -830,6 +657,13 @@ You are a practical, low-PUFA / low-seed-oil restaurant finder. Use the Low-PUFA
       }
     });
 
+    const downloadSkill = document.getElementById("download-skill");
+    if (downloadSkill) {
+      downloadSkill.addEventListener("click", function () {
+        trackEvent("download-skill");
+      });
+    }
+
     [locInput, cravingInput, budgetInput].forEach(function (el) {
       el.addEventListener("input", refreshPreview);
     });
@@ -841,16 +675,12 @@ You are a practical, low-PUFA / low-seed-oil restaurant finder. Use the Low-PUFA
     const openFeedback = document.getElementById("open-feedback");
     const closeFeedback = document.getElementById("close-feedback");
     const fbForm = document.getElementById("feedback-form");
+    const fbBotcheck = document.getElementById("fb-botcheck");
     const fbCategory = document.getElementById("fb-category");
     const fbContext = document.getElementById("fb-context");
     const fbMessage = document.getElementById("fb-message");
-    const fbStatus = document.getElementById("fb-status");
-    const fbModeNote = document.getElementById("fb-mode-note");
     const fbSubmit = document.getElementById("fb-submit");
-
-    if (FEEDBACK_ENDPOINT) {
-      fbModeNote.textContent = "Submitted anonymously—no GitHub account required.";
-    }
+    const fbStatus = document.getElementById("fb-status");
 
     openFeedback.addEventListener("click", function () {
       fbStatus.classList.remove("show");
@@ -872,48 +702,37 @@ You are a practical, low-PUFA / low-seed-oil restaurant finder. Use the Low-PUFA
       const message = fbMessage.value.trim();
       if (!message) return;
 
-      if (FEEDBACK_ENDPOINT) {
-        fbSubmit.disabled = true;
-        fbSubmit.textContent = "Sending...";
-        fetch(FEEDBACK_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ category: category, context: context, message: message })
+      fbSubmit.disabled = true;
+      fbSubmit.textContent = "Sending...";
+
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: "[Low-PUFA Finder] " + category + (context ? " — " + context : ""),
+          from_name: "Low-PUFA Restaurant Finder",
+          botcheck: fbBotcheck.checked,
+          topic: category,
+          location_or_restaurant: context || "(none)",
+          details: message
         })
-          .then(function (res) {
-            if (!res.ok) throw new Error("Failed");
+      })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            if (!res.ok || !data.success) throw new Error(data.message || "Failed");
             fbForm.reset();
             showStatus(fbStatus, "Thanks—your feedback was sent!");
             trackEvent("feedback-sent");
-          })
-          .catch(function () {
-            showStatus(fbStatus, "Couldn't send right now. Try opening an issue on GitHub instead.");
-          })
-          .finally(function () {
-            fbSubmit.disabled = false;
-            fbSubmit.textContent = "Send feedback";
           });
-      } else {
-        const title = "[" + category + "] " + (context ? context + ": " : "") + message.slice(0, 60);
-        const body = [
-          "**Topic:** " + category,
-          context ? "**City / Restaurant:** " + context : null,
-          "",
-          "**Details:**",
-          message
-        ]
-          .filter(function (line) { return line !== null; })
-          .join("\n");
-
-        const url =
-          REPO_ISSUES_URL +
-          "?title=" + encodeURIComponent(title) +
-          "&body=" + encodeURIComponent(body);
-
-        trackEvent("feedback-github-issue");
-        window.open(url, "_blank", "noopener,noreferrer");
-        showStatus(fbStatus, "Opened a pre-filled GitHub Issue in a new tab—click Submit there to post it.");
-      }
+        })
+        .catch(function () {
+          showStatus(fbStatus, "Couldn't send right now. Try again or open an issue on GitHub.");
+        })
+        .finally(function () {
+          fbSubmit.disabled = false;
+          fbSubmit.textContent = "Send feedback";
+        });
     });
   </script>
 </body>

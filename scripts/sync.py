@@ -2,27 +2,27 @@
 """Sync finder-prompt.md and matrix.md into index.html and skills/low-pufa-finder/.
 
 Usage:
-  python3 scripts/sync.py          # sync index.html and skills/low-pufa-finder/
-  python3 scripts/sync.py --zip    # also build dist/low-pufa-finder-plugin.zip
+  python3 scripts/sync.py
+
+Updates index.html, skills/low-pufa-finder/, and the downloadable skill zip
+(downloads/low-pufa-finder-skill.zip) that the launcher links to.
 """
 
 from __future__ import annotations
 
-import argparse
 import pathlib
 import re
-import shutil
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FINDER_PROMPT = ROOT / "finder-prompt.md"
 MATRIX = ROOT / "matrix.md"
 INDEX_HTML = ROOT / "index.html"
-PLUGIN_JSON = ROOT / "plugin.json"
 SKILL_DIR = ROOT / "skills" / "low-pufa-finder"
 SKILL_MD = SKILL_DIR / "SKILL.md"
 SKILL_MATRIX = SKILL_DIR / "references" / "matrix.md"
-DIST_ZIP = ROOT / "dist" / "low-pufa-finder-plugin.zip"
+SKILL_ZIP = ROOT / "downloads" / "low-pufa-finder-skill.zip"
+REPO_BLOB_URL = "https://github.com/protonleak/high-iq-low-pufa-finder/blob/main"
 
 
 def extract_system_prompt(text: str) -> str:
@@ -68,33 +68,38 @@ def sync_skill(system_prompt: str) -> None:
         f"{job_section}\n"
     )
 
+    # The skill folder is standalone, so repo-relative links must point at the repo on GitHub.
+    matrix_content = MATRIX.read_text(encoding="utf-8").replace(
+        "](finder-prompt.md)", f"]({REPO_BLOB_URL}/finder-prompt.md)"
+    )
+
     SKILL_MATRIX.parent.mkdir(parents=True, exist_ok=True)
     SKILL_MD.write_text(skill_content, encoding="utf-8")
-    shutil.copyfile(MATRIX, SKILL_MATRIX)
+    SKILL_MATRIX.write_text(matrix_content, encoding="utf-8")
 
 
-def build_plugin_zip() -> None:
-    DIST_ZIP.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(DIST_ZIP, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        zf.write(PLUGIN_JSON, arcname="plugin.json")
+def build_skill_zip() -> None:
+    """Zip the skill folder (low-pufa-finder/SKILL.md + references/) for upload to agent apps.
+
+    Timestamps and permissions are fixed so the archive only changes when its contents do.
+    """
+    SKILL_ZIP.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(SKILL_ZIP, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for path in sorted(SKILL_DIR.rglob("*")):
-            if path.is_file():
-                zf.write(path, arcname=str(path.relative_to(ROOT)))
+            if not path.is_file():
+                continue
+            info = zipfile.ZipInfo(str(path.relative_to(SKILL_DIR.parent)), date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            zf.writestr(info, path.read_bytes())
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Sync launcher and skill/plugin files.")
-    parser.add_argument("--zip", action="store_true", help="Also build dist/low-pufa-finder-plugin.zip")
-    args = parser.parse_args()
-
     system_prompt = extract_system_prompt(FINDER_PROMPT.read_text(encoding="utf-8"))
     sync_index_html(system_prompt)
     sync_skill(system_prompt)
-    print(f"Synced index.html ({len(system_prompt)} chars) and {SKILL_DIR.relative_to(ROOT)}/")
-
-    if args.zip:
-        build_plugin_zip()
-        print(f"Built {DIST_ZIP.relative_to(ROOT)}")
+    build_skill_zip()
+    print(f"Synced index.html ({len(system_prompt)} chars), {SKILL_DIR.relative_to(ROOT)}/, and {SKILL_ZIP.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

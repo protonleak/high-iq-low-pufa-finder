@@ -1,9 +1,9 @@
 # Low-PUFA Restaurant Finder Prompt
 
 > **Three ways to use this:**
-> 1. **Web Launcher (fastest on mobile):** Open [protonleak.github.io/high-iq-low-pufa-finder](https://protonleak.github.io/high-iq-low-pufa-finder/), enter your location, tap **Copy Search Prompt**, and paste into any web-enabled AI chat.
+> 1. **Web Launcher (fastest on mobile):** Open [protonleak.github.io/high-iq-low-pufa-finder](https://protonleak.github.io/high-iq-low-pufa-finder/), enter your location, tap **Copy prompt**, and paste into any web-enabled AI chat.
 > 2. **Copy-Paste directly:** Copy the **System Prompt** block below, fill in `Location` at the top (leave the optional fields blank if you want), and send in ChatGPT, Gemini, Claude, Perplexity, or Grok (with Web Search enabled).
-> 3. **Reusable Agent Skill / Plugin:** Import [`skills/low-pufa-finder/`](skills/low-pufa-finder/) (standard `SKILL.md` + full `references/matrix.md`) into ChatGPT Skills/Plugins, Gemini Skills, Claude Skills, or Codex. Then just message a location (e.g., *"SoHo, New York"* or *"SoHo, New York, craving soup under $20"*).
+> 3. **Reusable Agent Skill:** Download [`low-pufa-finder-skill.zip`](downloads/low-pufa-finder-skill.zip) (standard `SKILL.md` + full `references/matrix.md`) and upload it to Claude, ChatGPT, Gemini, or Codex skills. Then just message a location (e.g., *"SoHo, New York"* or *"SoHo, New York, craving soup under $20"*).
 
 ---
 
