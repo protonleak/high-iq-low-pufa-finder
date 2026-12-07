@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "low-pufa-finder",
-      "source": "./",
+      "source": "./plugins/low-pufa-finder",
       "description": "Find real, currently open, menu-checked low-PUFA and low-seed-oil restaurants near any address, neighborhood, or airport.",
       "version": "1.0.0",
       "author": {

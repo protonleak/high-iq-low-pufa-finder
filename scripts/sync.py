@@ -17,9 +17,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FINDER_PROMPT = ROOT / "finder-prompt.md"
 MATRIX = ROOT / "matrix.md"
 INDEX_HTML = ROOT / "index.html"
-SKILL_DIR = ROOT / "skills" / "low-pufa-finder"
-SKILL_MD = SKILL_DIR / "SKILL.md"
-SKILL_MATRIX = SKILL_DIR / "references" / "matrix.md"
+SKILL_DIRS = [
+    ROOT / "skills" / "low-pufa-finder",
+    ROOT / "plugins" / "low-pufa-finder" / "skills" / "low-pufa-finder",
+]
 REPO_BLOB_URL = "https://github.com/protonleak/high-iq-low-pufa-finder/blob/main"
 
 
@@ -72,16 +73,20 @@ def sync_skill(system_prompt: str) -> None:
         "](finder-prompt.md)", f"]({REPO_BLOB_URL}/finder-prompt.md)"
     )
 
-    SKILL_MATRIX.parent.mkdir(parents=True, exist_ok=True)
-    SKILL_MD.write_text(skill_content, encoding="utf-8")
-    SKILL_MATRIX.write_text(matrix_content, encoding="utf-8")
+    for skill_dir in SKILL_DIRS:
+        skill_md = skill_dir / "SKILL.md"
+        skill_matrix = skill_dir / "references" / "matrix.md"
+        skill_matrix.parent.mkdir(parents=True, exist_ok=True)
+        skill_md.write_text(skill_content, encoding="utf-8")
+        skill_matrix.write_text(matrix_content, encoding="utf-8")
 
 
 def main() -> None:
     system_prompt = extract_system_prompt(FINDER_PROMPT.read_text(encoding="utf-8"))
     sync_index_html(system_prompt)
     sync_skill(system_prompt)
-    print(f"Synced index.html ({len(system_prompt)} chars) and {SKILL_DIR.relative_to(ROOT)}/")
+    targets = ", ".join(f"{d.relative_to(ROOT)}/" for d in SKILL_DIRS)
+    print(f"Synced index.html ({len(system_prompt)} chars) and {targets}")
 
 
 if __name__ == "__main__":
