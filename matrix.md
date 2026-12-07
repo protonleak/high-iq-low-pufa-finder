@@ -26,7 +26,7 @@ I like to keep the burden of my dietary choices on myself. Making requests is a 
   12. [Thai & South Asian](#12-thai--south-asian) — *Low overall (15–35% curries/stir-fries · 50–80% narrow picks)*
   - [Regional Travel Notes](#regional-travel-notes)
 - [Travel & Airport Mode](#travel--airport-mode)
-- [Quick PUFA Dose Cheat Sheet](#quick-pufa-dose-cheat-sheet)
+- [Quick Omega-6 (PUFA) Dose Cheat Sheet](#quick-omega-6-pufa-dose-cheat-sheet)
 
 ---
 
@@ -34,9 +34,9 @@ I like to keep the burden of my dietary choices on myself. Making requests is a 
 
 1. **Focus on PUFA, not "seed-oil-free" labels.**
    - **Ruminant fats and low-PUFA staples:** Beef, lamb, bison, goat, tallow, real butter, ghee, dairy, cheese, coconut oil, and cocoa butter.
-   - **Monogastric animal fats:** Skip pork lard, fatty pork (bacon, pork belly, carnitas, sausage), skin-on dark chicken, and fatty duck/turkey. Lean cuts—skinless chicken breast, lean turkey, and trimmed lean pork loin/ham—are fine.
+   - **Monogastric animal fats:** Skip pork lard, fatty pork (bacon, pork belly, carnitas, sausage), dark-meat chicken (even skinless), and fatty duck/turkey. Lean cuts—skinless chicken breast, lean turkey, and trimmed lean pork loin/ham—are fine.
    - **Plant fats:** Nuts (walnuts, peanuts, almonds add up quickly; macadamias are low), tahini/sesame, and large servings of avocado (a bowl of guacamole is a real dose; a couple slices in a roll is minor).
-   - **Seafood:** Wild salmon (sockeye/coho) has very little omega-6 and more omega-3, whereas farmed Atlantic salmon—what most sushi spots serve—carries ~3g+ of omega-6 per serving, and US sushi-bar hamachi (yellowtail) is likewise almost always farmed and fatty. Treat standard sushi salmon and hamachi as occasional meals rather than staples. Lean white fish and tuna are very low-PUFA (just keep mercury in mind on tuna).
+   - **Seafood:** Wild salmon (sockeye/coho) is very low in total PUFA (~1.1g per 150g, almost all omega-3 with ~0.07g omega-6). Farmed Atlantic salmon—what most sushi spots serve—is doubly worse: ~6× the total PUFA (~6.2g per 150g, with ~3.2–3.5g omega-6 and more total omega-3 too) and a much worse ratio. US sushi-bar hamachi (yellowtail) is likewise almost always farmed and fatty. Treat standard sushi salmon and hamachi as occasional meals rather than staples. Lean white fish and lean red tuna (*akami*) are very low-PUFA (just keep mercury in mind on tuna).
 2. **Probabilistic, not binary.** Apps only cover a fraction of restaurants, and you rarely get 100% certainty outside published chain menus. The goal is playing good odds based on cooking method, dish structure, and kitchen defaults.
 3. **Dose matters more than purity.** Trace glazing oil on Haribo gummies or a 1 oz snack bag of pretzels isn't worth worrying about. A couple tablespoons of mayo, toum, vinaigrette, chili oil, or a basket of seed-oil fries is where the real exposure comes from.
 4. **Low-effort tweaks only.** Only normal requests kitchens already expect (*"no garlic sauce"*, *"baked potato instead of fries"*, *"poached eggs"*).
@@ -56,7 +56,7 @@ When you're in an unfamiliar cuisine or city, look at how heat touches the food 
 | **Tier 3: Oil Bombs** | **<40%** | **Deep-Fried, High-Volume Wok / Flat-Top Griddle, Emulsified Sauces, Fatty Monogastric Cuts** | Fries, tempura, battered/crispy items, mayo, toum, aioli, ranch, commercial dressings, chili oil, pork belly, carnitas, skin-on poultry, duck confit. |
 
 **Three common kitchen shortcuts worth knowing:**
-- **Liquid "butter" (Whirl / Phase):** A lot of US diners and chain steakhouses use butter-flavored soybean oil on flat-tops, steak bastes, garlic bread, and naan.
+- **Liquid butter alternative (LBA; Whirl / Phase):** A lot of US diners and chain steakhouses use butter-flavored soybean oil on flat-tops, steak bastes, garlic bread, and naan.
 - **Grapeseed oil in fine dining:** Upscale kitchens often pan-sear steaks and fish in grapeseed oil (~70% PUFA) before butter-basting. Grilled or broiled usually skips the sear pan.
 - **75/25 "olive oil" blends:** Mid-range US Italian and Greek restaurants often sauté and finish with a canola/soy-olive blend rather than pure EVOO.
 
@@ -70,13 +70,13 @@ When you're in an unfamiliar cuisine or city, look at how heat touches the food 
 - **Confidence:** **Published Ingredients** *(varies by country—check local menu PDFs)*
 - **Why It Works:** Indie smash-burger spots usually run butter-flavored oil on shared bacon flat-tops. Major chains publish exact ingredient lists and cook 100% beef patties simply.
 - **Cleanest Bets by Chain:**
-  - **McDonald's:** Standard Hamburger, Cheeseburger, or Quarter Pounder w/ Cheese (ketchup, mustard, pickles, onion; skip Deluxe mayo & Big Mac sauce). *UK explicitly cooks patties dry on two-sided hot plates; US adds salt & pepper; Canada lists trace sunflower oil in grill seasoning which one has to assume is negligible, like <0.1g to avoid clumping of the pepper or something.*
-  - **In-N-Out (US):** Hamburger or Double-Double with **ketchup & mustard instead of spread** (cuts ~6–7g fat). Skip fries (sunflower oil). *Patty seasoning lists trace avocado/canola oil.*
+  - **McDonald's:** Standard Hamburger, Cheeseburger, or Quarter Pounder w/ Cheese (ketchup, mustard, pickles, onion; skip Deluxe mayo & Big Mac sauce). *UK explicitly cooks patties dry on two-sided hot plates; US adds salt & pepper; Canada lists sunflower oil as a processing aid in grill seasoning (amount not disclosed, likely trace). Regular buns also contain minor seed oil (small capped dose; skip bun if strict).*
+  - **In-N-Out (US):** Hamburger or Double-Double with **ketchup & mustard instead of spread** (cuts ~6–7g fat). Skip fries (sunflower oil). *Patty seasoning lists trace avocado oil.*
   - **A&W Canada:** **Mama or Grandpa Burger, no Teen Sauce** (grass-fed beef, lettuce wrap available). Skip the Teen Burger (has bacon) and Teen Sauce (canola). *Allergen chart lists canola pan coating.* *(A&W US uses soybean oil in buns & Papa Sauce.)*
   - **Five Guys (US / CA / UK):** **Lettuce wrap or burger bowl** with ketchup, mustard, pickles, onion. Skip the bun (8–9g fat: soybean oil in US/CA; rapeseed fat + soya flour in UK) and fries (peanut oil).
-  - **Culver's (US):** Plain ButterBurger (real Wisconsin butter on the crown; no-bun option available).
+  - **Culver's (US):** Plain ButterBurger (real Wisconsin butter on the crown; bun contains soybean oil, no-bun option available).
   - **Steak 'n Shake (US):** Beef tallow fries & tots.
-- **In a Pinch:** **Chipotle (US / CA)** isn't a great choice, since it cooks its rice, beans, and meats in high-oleic sunflower oil (and uses canola/rice bran oil in flour tortillas and chips)—but if you have no other options, a steak or barbacoa bowl with fresh salsas, cheese, and sour cream is at least lower-PUFA than a typical soybean-oil fast-casual bowl. *(Skip UK Chipotle, which uses regular sunflower oil.)*
+- **In a Pinch:** **Chipotle (US / CA)** isn't a great choice, since it cooks its rice, beans, and meats in high-oleic sunflower oil (and uses canola/rice bran oil in flour tortillas and chips)—but if you have no other options, a steak or barbacoa bowl with fresh salsas, cheese, and sour cream is at least lower-PUFA than a typical soybean-oil fast-casual bowl. *(Skip UK Chipotle, which uses sunflower oil.)*
 - **Hidden Traps:** Seed/peanut-oil fries, hash browns, crispy chicken/nuggets, mayo and "special" sauces.
 - **Low-Effort Tweaks:** *"Just the burger, not the meal"*; *"ketchup and mustard instead of mayo/spread."*
 
@@ -100,17 +100,17 @@ When you're in an unfamiliar cuisine or city, look at how heat touches the food 
 - **Confidence:** **80–90%** (Neapolitan pizza) | **55–70%** (US red-sauce trattoria pasta)
 - **Maps Search Terms:** `Neapolitan pizza`, `pizzeria napoletana`, `wood fired pizza`, `trattoria`, `osteria`, `gelateria`
 - **High-IQ Signals:** `AVPN` certification (strictly flour, water, salt, yeast dough—zero oil—finished with EVOO); blistered leopard-spotted crust; short Italian menu; DOP San Marzano / *fior di latte*. *(Watch out: even famous wood-fired Neapolitan spots sometimes use seed/soybean oil—check the menu listing or AVPN badge rather than assuming EVOO.)*
-- **Green-Light Orders:** Neapolitan **Margherita or Marinara**, ***cacio e pepe***, beef *carpaccio* (lemon + Parmigiano, no aioli), *bistecca alla fiorentina*, *osso buco*, **non-nut gelato** (*fior di latte*, chocolate, fruit/sorbetto).
+- **Green-Light Orders:** Neapolitan **Margherita or Marinara**, ***cacio e pepe***, beef *carpaccio* (lemon + Parmigiano, no aioli, oil on the side), *bistecca alla fiorentina*, *osso buco*, **non-nut gelato** (*fior di latte*, chocolate, fruit/sorbetto).
 - **Hidden Traps:** Pan/Detroit/Sicilian pizza (oiled pans), garlic knots/bread (LBA), high-volume US pasta par-cooked in oil, **Bolognese (*ragù*)** (traditionally beef + pork pancetta), *carbonara*/*amatriciana* (*guanciale* = pork), Caesar/Italian dressings, pesto (oil + pine nuts), pistachio/hazelnut (*nocciola*) gelato, fried calamari, cannoli shells.
-- **Low-Effort Tweaks:** *"Lemon and Parmigiano only, no aioli"* on carpaccio; ask for butter if bread arrives with unlabeled oil.
+- **Low-Effort Tweaks:** *"Lemon and Parmigiano only, no aioli, oil on the side"* on carpaccio; ask for butter if bread arrives with unlabeled oil.
 
 ### 5. Japanese
 - **Confidence:** **80–90%** (beef *gyūdon*, clear dashi udon/soba, beef *shabu-shabu* w/ ponzu) | **Occasional** (standard farmed salmon sashimi)
 - **Maps Search Terms:** `sushi`, `sashimi`, `udon`, `soba`, `gyudon`, `shabu shabu`, `onigiri`
-- **Sashimi Note:** Most sushi bars serve farmed Atlantic salmon (~3.2g omega-6 per serving) and farmed, fatty hamachi/yellowtail, so treat both as occasional meals rather than staples. Wild sockeye/coho (when explicitly listed) and lean white fish/tuna are very low in omega-6.
-- **Green-Light Orders:** Simmered beef ***gyūdon***, clear dashi **udon or soba** (*kake, niku beef, zaru*—skip tempura flakes), beef ***shabu-shabu*** dipped in **ponzu**, *onigiri* (ume/kombu/salmon), *tamago*, sashimi/nigiri (wild salmon, lean white fish, or tuna).
+- **Sashimi Note:** Most sushi bars serve farmed Atlantic salmon (~3.2g omega-6 per serving) and farmed, fatty hamachi/yellowtail, so treat both as occasional meals rather than staples. Wild sockeye/coho (when explicitly listed) and lean white fish/tuna are very low in omega-6 (mind mercury on tuna—sushi-bar bigeye/bluefin runs high, and lean *akami* isn't lower in mercury than *toro*).
+- **Green-Light Orders:** Simmered beef ***gyūdon***, clear dashi **udon or soba** (*kake, niku beef, zaru*—skip tempura flakes), beef ***shabu-shabu*** dipped in **ponzu**, *onigiri* (ume/kombu/salmon), *tamago*, sashimi/nigiri (wild salmon, lean white fish, or lean tuna—mind mercury).
 - **Hidden Traps:** **Ramen as a category** (pork/chicken broth + aroma oil slick), spicy mayo & crunchy rolls, tempura, *katsu*, *karaage*, *kitsune* (fried tofu) & *tanuki* (tempura bits) udon, *goma-dare* (sesame paste dip), **yakitori** defaults (chicken thigh, skin, and tare pot—only *sasami* breast / beef / gizzard with salt are clean), tuna-mayo onigiri.
-- **Low-Effort Tweaks:** Order clean rolls by name (*sake maki, kappa, tamago*); *"ponzu only"* for shabu-shabu or poke; skip the tempura flakes at udon shops.
+- **Low-Effort Tweaks:** Order clean rolls by name (*tekka maki* [lean tuna—mind mercury], *kappa*, *tamago*); *"ponzu only"* for shabu-shabu; skip the tempura flakes at udon shops.
 
 ### 6. Middle Eastern, Persian & Turkish Charcoal Grill
 - **Confidence:** **75–85%** (ground beef/lamb kebabs) | **55–70%** (marinated cubed meats & rice)
@@ -127,7 +127,7 @@ When you're in an unfamiliar cuisine or city, look at how heat touches the food 
 - **High-IQ Signals:** Milky ox-bone broths simmering in stone pots (*ttukbaegi*), charcoal KBBQ tables with unmarinated beef cuts.
 - **Green-Light Orders:** ***Seolleongtang*** (ox bone soup), ***galbitang*** (beef short rib soup), ***mul-naengmyeon*** (cold beef-broth noodles), unmarinated **beef KBBQ** (brisket *chadolbagi*, ribeye, short rib), steamed white rice, fermented kimchi & pickled radish, steamed egg (*gyeran-jjim*).
 - **Hidden Traps:** ***Samgyeopsal*** / pork belly, ***gireumjang*** (sesame-oil-and-salt KBBQ dip), ***dolsot bibimbap*** (oiled stone pot + sesame oil + oiled vegetables), Korean fried chicken, *jeon*/*pajeon* (oil-fried pancakes), *japchae*, *yukgaejang* (chili-oil layer), sesame-oiled *namul* banchan.
-- **Low-Effort Tweaks:** Dip unmarinated beef in **plain salt** or *ssamjang* instead of the sesame-oil dish; stick to fermented banchan (kimchi, radish).
+- **Low-Effort Tweaks:** Dip unmarinated beef in **plain salt** (use *ssamjang* only as a small dab—it often contains sesame oil) instead of the sesame-oil dish; stick to fermented banchan (kimchi, radish).
 
 ### 8. Mexican & Latin American
 - **Confidence:** **75–85%** (pit *barbacoa*, beef/goat *birria* plate/consomé, plain ceviche) | **55–65%** (*carne asada*, *quesabirria*)
@@ -162,9 +162,9 @@ When you're in an unfamiliar cuisine or city, look at how heat touches the food 
 - **Maps Search Terms:** `Lanzhou beef noodle`, `halal Chinese`, `hand pulled noodles`, `hot pot`, `congee`, `dim sum`
 - **High-IQ Signals:** Halal signage (more beef options), clear beef broths, self-serve hot-pot sauce bars.
 - **Dim Sum & Dumpling Reality:** Standard dim sum is tougher for low-PUFA than it looks—*har gow* often uses pork fatback and lard wrappers, *cheung fun* trays and sauces are usually oiled, and **Cantonese steamed fish** typically gets 2–3 Tbsp of sizzling oil poured over it. For **steamed or boiled dumplings** and **bao**, checking the menu for beef or lamb fillings is easy, though the real hidden variable is oil—many kitchens mix sesame or neutral oil into the raw filling to keep it juicy (or oil the plate/liner), and it varies a lot by spot.
-- **Green-Light Orders:** **Lanzhou halal beef noodle soup** (clear beef broth, hand-pulled noodles, sliced beef), **hot pot** with clear bone, mushroom, or tomato broth + sliced beef/lamb + **soy sauce & black vinegar dip**, beef/fish **congee** (skip fried *youtiao* & peanuts), steamed beef balls (*ngau yuk kau*), and—with the filling-oil caveat—**steamed/boiled beef or lamb dumplings**, **beef bao**, or plain **mantou**.
+- **Green-Light Orders:** **Lanzhou halal beef noodle soup** (clear beef broth, hand-pulled noodles, sliced beef), **hot pot** with plain clear or mushroom broth + sliced beef/lamb + **soy sauce & black vinegar dip**, beef/fish **congee** (skip fried *youtiao* & peanuts), steamed beef balls (*ngau yuk kau*), and—with the filling-oil caveat—**steamed/boiled beef or lamb dumplings**, **beef bao**, or plain **mantou**.
 - **Hidden Traps:** Chili oil / chili crisp, sesame-paste & peanut hot-pot dips, commercial spicy "tallow" hot-pot bases (often cut with seed oil), *xiaolongbao* (pork + pork-skin aspic), *siu mai*, roast duck, fatty *char siu*, Hainanese chicken rice (chicken-fat rice + ginger-scallion oil), wok-fried noodles/greens.
-- **Low-Effort Tweaks:** *"No chili oil"* (Lanzhou noodles); *"no hot oil"* (Cantonese steamed fish); stick to soy sauce + black vinegar at hot pot.
+- **Low-Effort Tweaks:** *"No chili oil"* (Lanzhou noodles); stick to soy sauce + black vinegar at hot pot.
 
 ### 12. Thai & South Asian
 - **Confidence:** **Low overall** — **15–35%** (curries & stir-fries) | **50–65%** (clear *tom yum*, lamb/beef *seekh kebab*) | **65–80%** (Isaan beef, South Indian plain *idli*)
@@ -190,7 +190,7 @@ When you're in an unfamiliar cuisine or city, look at how heat touches the food 
 - **Fresh Juices (Region-Dependent):** Cheap, nutritious, high-carb, and zero-PUFA by nature—especially in the Middle East, Latin America, and other lower-cost regions where fresh-pressed juice is everywhere. Go for ripe fruit and **low pulp** to avoid stomach irritation (it can take a bit of trial and error to find a spot that sits well). In much of East and Southeast Asia (like China and Vietnam), actual real juice is surprisingly hard to find even when labels say "100%," and in the US, UK, and Western Europe fresh juice tends to be expensive.
 - **Fresh & Simple:** Fresh fruit, hard-boiled eggs, chocolate (cocoa butter, not seed oils), sashimi / *onigiri* (skip mayo).
 - **Grab-and-Go & Grocery Picnic:** Prepacked fridge items in the UK/EU/US list full ingredients—flip the pack and dodge mayo/dressings. Or grab sourdough/baguette + butter + cheese + deli roast beef + fruit from any supermarket.
-- **Packaged Snacks Abroad (Label Hierarchy):** Outside the US, packaged snacks often use **coconut oil > hydrogenated palm oil > palm oil** (in that order of preference). All three are much better than typical seed oils like soybean, sunflower, or canola.
+- **Packaged Snacks (Label Hierarchy):** When reading labels (especially abroad), prefer **coconut oil > hydrogenated palm oil > palm oil**. All three are much better than typical seed oils like soybean, sunflower, or canola.
 
 ### Brand-Verified Packaged Snacks *(Check local market SKU)*
 - **Mini Babybel Original** *(dairy Original only—plant-based uses sunflower oil)*
@@ -210,7 +210,7 @@ When you're in an unfamiliar cuisine or city, look at how heat touches the food 
 
 ---
 
-## Quick PUFA Dose Cheat Sheet
+## Quick Omega-6 (PUFA) Dose Cheat Sheet
 
 | Item | Approx. Omega-6 | Context |
 | :--- | :---: | :--- |

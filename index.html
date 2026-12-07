@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Low-PUFA Restaurant Finder</title>
+  <meta name="description" content="High-IQ low-seed-oil and low-polyunsaturated-fat restaurant and dish picks near you. No &quot;health&quot; BS, calorie-ROI considered, and no other dietary choices piggybacking on avoiding PUFA." />
+  <meta property="og:title" content="Low-PUFA Restaurant Finder" />
+  <meta property="og:description" content="High-IQ low-seed-oil and low-polyunsaturated-fat restaurant and dish picks near you. No &quot;health&quot; BS, calorie-ROI considered, and no other dietary choices piggybacking on avoiding PUFA." />
+  <meta name="twitter:card" content="summary" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0e2619" />
+
+  <!--
+    OPTIONAL FREE VISIT TELEMETRY (uncomment ONE):
+    <script data-goatcounter="https://YOUR-CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR-CLOUDFLARE-TOKEN"}'></script>
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Archivo:wdth,wght@100,400;100,500;125,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #fbfaf6;
+      --surface: #f4f2eb;
+      --surface-hover: #ece9e0;
+      --text: #151a16;
+      --muted: #69675f;
+      --border: #e5e1d6;
+      --border-strong: #d3cec1;
+      --black: #14362a;
+      --black-hover: #1c4636;
+      --radius: 14px;
+
+      --page: #0e2619;
+      --page-glow: #1a4231;
+      --cream: #f3efe4;
+      --cream-soft: rgba(243, 239, 228, 0.82);
+      --cream-faint: rgba(243, 239, 228, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 36px 20px 56px;
+    }
+
+    header {
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.6rem, 4.5vw, 2rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: #2b2b2b;
+      font-size: 0.96rem;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    label .opt {
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.12s ease;
+    }
+
+    input[type="text"]::placeholder,
+    textarea::placeholder {
+      color: #8c8c8c;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--black);
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border: 1px solid var(--black);
+      border-radius: 8px;
+      background: var(--black);
+      color: #ffffff;
+      font: inherit;
+      font-size: 0.98rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .primary-btn:hover {
+      background: var(--black-hover);
+    }
+
+    .secondary-btn {
+      padding: 10px 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--black);
+      background: var(--surface-hover);
+    }
+
+    .status {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.87rem;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      display: none;
+    }
+
+    .status.show {
+      display: block;
+    }
+
+    .ai-section {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .field-row .field {
+      margin-bottom: 0;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .ai-icon {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      opacity: 0.85;
+      transition: opacity 0.12s ease;
+    }
+
+    .ai-link:hover .ai-icon {
+      opacity: 1;
+    }
+
+    .subtitle strong {
+      font-weight: 500;
+      color: var(--cream);
+    }
+
+    .ai-link {
+      position: relative;
+    }
+
+    .ai-link::after {
+      content: attr(data-label);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translate(-50%, 4px);
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--cream);
+      color: var(--page);
+      font-size: 0.75rem;
+      font-weight: 500;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    .ai-link:hover::after,
+    .ai-link:focus-visible::after {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .ai-hint {
+      margin: 0 0 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .ai-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+      gap: 8px;
+    }
+
+    .ai-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.87rem;
+      font-weight: 500;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .ai-link:hover {
+      border-color: var(--black);
+    }
+
+    .arr {
+      color: #9a9a9a;
+      font-weight: 400;
+    }
+
+    a:hover .arr {
+      color: var(--text);
+    }
+
+    .resource-card .arr {
+      display: inline;
+      font-size: inherit;
+    }
+
+    details {
+      margin-top: 14px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+      user-select: none;
+    }
+
+    summary:hover {
+      color: var(--text);
+    }
+
+    .prompt-box {
+      margin-top: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.77rem;
+      line-height: 1.45;
+      min-height: 180px;
+      resize: vertical;
+      background: var(--surface);
+    }
+
+    .links-strip {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 24px;
+      padding: 0 0 4px;
+    }
+
+    .resource-card {
+      display: block;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .resource-card strong {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .resource-card span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: left;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 28px;
+    }
+
+    footer a {
+      color: var(--text);
+      text-underline-offset: 2px;
+    }
+
+    dialog {
+      width: min(480px, calc(100% - 32px));
+      padding: 20px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--text);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14);
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      line-height: 1;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .close-btn:hover {
+      color: var(--text);
+    }
+
+    .modal-note {
+      margin: 0 0 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tiny-note {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    /* ── deep green page ─────────────────────── */
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 1100px 560px at 50% -12%, var(--page-glow) 0%, rgba(26, 66, 49, 0) 70%),
+        var(--page);
+      background-attachment: fixed;
+      color: var(--cream);
+    }
+
+    ::selection {
+      background: var(--cream);
+      color: var(--page);
+    }
+
+    .wrap {
+      padding-top: 64px;
+    }
+
+    header {
+      margin-bottom: 36px;
+    }
+
+    h1 {
+      font-family: "Archivo", "Geist", sans-serif;
+      font-stretch: 125%;
+      font-weight: 600;
+      font-size: clamp(1.45rem, 4.4vw, 1.85rem);
+      letter-spacing: -0.03em;
+      color: var(--cream);
+    }
+
+    .subtitle {
+      font-family: "Archivo", "Geist", sans-serif;
+      font-stretch: 100%;
+      font-weight: 400;
+      color: var(--cream-soft);
+      font-size: 1rem;
+      max-width: 34em;
+    }
+
+    .card,
+    dialog {
+      --text: #f3efe4;
+      --muted: rgba(243, 239, 228, 0.6);
+      --border: rgba(243, 239, 228, 0.1);
+      --border-strong: rgba(243, 239, 228, 0.16);
+      --bg: rgba(0, 0, 0, 0.16);
+      --surface: rgba(0, 0, 0, 0.16);
+      --surface-hover: rgba(243, 239, 228, 0.05);
+      --black: #ebe6d8;
+      --black-hover: #f6f3ea;
+      color-scheme: dark;
+    }
+
+    .card {
+      padding: 24px;
+      background: rgba(243, 239, 228, 0.045);
+      border: 1px solid rgba(243, 239, 228, 0.09);
+      color: var(--text);
+    }
+
+    .card .primary-btn,
+    dialog .primary-btn {
+      background: rgba(243, 239, 228, 0.13);
+      border-color: rgba(243, 239, 228, 0.22);
+      color: var(--cream);
+    }
+
+    .card .primary-btn:hover,
+    dialog .primary-btn:hover {
+      background: rgba(243, 239, 228, 0.19);
+      border-color: rgba(243, 239, 228, 0.32);
+    }
+
+    .card input[type="text"]::placeholder,
+    .card textarea::placeholder,
+    dialog input[type="text"]::placeholder,
+    dialog textarea::placeholder {
+      color: rgba(243, 239, 228, 0.38);
+    }
+
+    .card .arr {
+      color: rgba(243, 239, 228, 0.45);
+    }
+
+    .ai-grid {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .resource-card,
+    .resource-card strong {
+      color: var(--cream);
+    }
+
+    .resource-card .arr {
+      color: var(--cream-faint);
+    }
+
+    .resource-card:hover .arr {
+      color: var(--cream);
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      color: var(--cream-faint);
+    }
+
+    .footer-btn {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--cream);
+      font: inherit;
+      text-decoration: underline;
+      text-decoration-color: var(--cream-faint);
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+
+    .footer-btn:hover {
+      text-decoration-color: var(--cream);
+    }
+
+    footer a {
+      color: var(--cream);
+      text-decoration-color: var(--cream-faint);
+    }
+
+    dialog {
+      border: 1px solid rgba(243, 239, 228, 0.12);
+      background: #173226;
+      color: var(--text);
+      box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6);
+    }
+
+    dialog::backdrop {
+      background: rgba(8, 24, 16, 0.6);
+    }
+
+    dialog :focus-visible {
+      outline: 2px solid rgba(243, 239, 228, 0.5);
+      outline-offset: 2px;
+    }
+
+    .close-btn:focus:not(:focus-visible) {
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Low-PUFA Restaurant Finder</h1>
+      <p class="subtitle">
+        <strong>High-IQ low-seed-oil and low-polyunsaturated-fat restaurant and dish picks</strong> near you. No “health” BS, calorie-ROI considered (value), and no other dietary choices piggybacking on the decision to avoid PUFA. Enjoy!
+      </p>
+    </header>
+
+    <section class="card">
+      <div class="field">
+        <input
+          id="location"
+          type="text"
+          placeholder="Neighborhood, address, or airport"
+          aria-label="Location"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <input id="craving" type="text" placeholder="Craving (optional)" aria-label="Craving (optional)" autocomplete="off" />
+        </div>
+        <div class="field">
+          <input id="budget" type="text" placeholder="Budget or walk time (optional)" aria-label="Budget or walk time (optional)" autocomplete="off" />
+        </div>
+      </div>
+
+      <div style="margin-top: 16px;">
+        <button id="copy-btn" type="button" class="primary-btn">Copy prompt</button>
+        <div id="copy-status" class="status" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="ai-section">
+        <div class="ai-grid">
+          <a class="ai-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" aria-label="Open ChatGPT" data-label="ChatGPT"><svg class="ai-icon" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M21.55 10.004a5.416 5.416 0 00-.478-4.501c-1.217-2.09-3.662-3.166-6.05-2.66A5.59 5.59 0 0010.831 1C8.39.995 6.224 2.546 5.473 4.838A5.553 5.553 0 001.76 7.496a5.487 5.487 0 00.691 6.5 5.416 5.416 0 00.477 4.502c1.217 2.09 3.662 3.165 6.05 2.66A5.586 5.586 0 0013.168 23c2.443.006 4.61-1.546 5.361-3.84a5.553 5.553 0 003.715-2.66 5.488 5.488 0 00-.693-6.497v.001zm-8.381 11.558a4.199 4.199 0 01-2.675-.954c.034-.018.093-.05.132-.074l4.44-2.53a.71.71 0 00.364-.623v-6.176l1.877 1.069c.02.01.033.029.036.05v5.115c-.003 2.274-1.87 4.118-4.174 4.123zM4.192 17.78a4.059 4.059 0 01-.498-2.763c.032.02.09.055.131.078l4.44 2.53c.225.13.504.13.73 0l5.42-3.088v2.138a.068.068 0 01-.027.057L9.9 19.288c-1.999 1.136-4.552.46-5.707-1.51h-.001zM3.023 8.216A4.15 4.15 0 015.198 6.41l-.002.151v5.06a.711.711 0 00.364.624l5.42 3.087-1.876 1.07a.067.067 0 01-.063.005l-4.489-2.559c-1.995-1.14-2.679-3.658-1.53-5.63h.001zm15.417 3.54l-5.42-3.088L14.896 7.6a.067.067 0 01.063-.006l4.489 2.557c1.998 1.14 2.683 3.662 1.529 5.633a4.163 4.163 0 01-2.174 1.807V12.38a.71.71 0 00-.363-.623zm1.867-2.773a6.04 6.04 0 00-.132-.078l-4.44-2.53a.731.731 0 00-.729 0l-5.42 3.088V7.325a.068.068 0 01.027-.057L14.1 4.713c2-1.137 4.555-.46 5.707 1.513.487.833.664 1.809.499 2.757h.001zm-11.741 3.81l-1.877-1.068a.065.065 0 01-.036-.051V6.559c.001-2.277 1.873-4.122 4.181-4.12.976 0 1.92.338 2.671.954-.034.018-.092.05-.131.073l-4.44 2.53a.71.71 0 00-.365.623l-.003 6.173v.002zm1.02-2.168L12 9.25l2.414 1.375v2.75L12 14.75l-2.415-1.375v-2.75z"></path></svg></a>
+          <a class="ai-link" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" aria-label="Open Gemini" data-label="Gemini"><svg class="ai-icon" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M12 24A14.304 14.304 0 000 12 14.304 14.304 0 0012 0a14.305 14.305 0 0012 12 14.305 14.305 0 00-12 12"></path></svg></a>
+          <a class="ai-link" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer" aria-label="Open Claude" data-label="Claude"><svg class="ai-icon" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z"></path></svg></a>
+          <a class="ai-link" href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer" aria-label="Open Perplexity" data-label="Perplexity"><svg class="ai-icon" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M19.785 0v7.272H22.5V17.62h-2.935V24l-7.037-6.194v6.145h-1.091v-6.152L4.392 24v-6.465H1.5V7.188h2.884V0l7.053 6.494V.19h1.09v6.49L19.786 0zm-7.257 9.044v7.319l5.946 5.234V14.44l-5.946-5.397zm-1.099-.08l-5.946 5.398v7.235l5.946-5.234V8.965zm8.136 7.58h1.844V8.349H13.46l6.105 5.54v2.655zm-8.982-8.28H2.59v8.195h1.8v-2.576l6.192-5.62zM5.475 2.476v4.71h5.115l-5.115-4.71zm13.219 0l-5.115 4.71h5.115v-4.71z"></path></svg></a>
+          <a class="ai-link" href="https://grok.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Grok" data-label="Grok"><svg class="ai-icon" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"></path></svg></a>
+        </div>
+
+        <details id="preview-details">
+          <summary>View prompt</summary>
+          <textarea id="prompt-preview" class="prompt-box" readonly aria-label="Generated search prompt"></textarea>
+        </details>
+      </div>
+    </section>
+
+    <div class="links-strip">
+      <a class="resource-card" href="https://github.com/protonleak/high-iq-low-pufa-finder/blob/main/matrix.md" target="_blank" rel="noopener noreferrer">
+        <strong>Read the matrix <span class="arr">↗</span></strong>
+      </a>
+      <a class="resource-card" href="https://github.com/protonleak/high-iq-low-pufa-finder" target="_blank" rel="noopener noreferrer">
+        <strong>GitHub <span class="arr">↗</span></strong>
+      </a>
+    </div>
+
+    <footer>
+      <span>by <a href="https://x.com/protonleak" target="_blank" rel="noopener noreferrer">protonleak</a></span>
+      <button id="open-feedback" type="button" class="footer-btn">Feedback</button>
+    </footer>
+  </main>
+
+
+  <dialog id="feedback-modal">
+    <div class="modal-head">
+      <h2>Feedback &amp; corrections</h2>
+      <button id="close-feedback" type="button" class="close-btn" aria-label="Close">&times;</button>
+    </div>
+    <p id="fb-mode-note" class="modal-note">Opens a pre-filled GitHub Issue on the repo.</p>
+    <form id="feedback-form" class="stack">
+      <div>
+        <label for="fb-category">Topic</label>
+        <select id="fb-category" name="category">
+          <option value="Dish / cuisine suggestion">Dish / cuisine suggestion</option>
+          <option value="Outdated chain or oil info">Outdated chain or oil info</option>
+          <option value="Prompt or launcher issue">Prompt or launcher issue</option>
+          <option value="General feedback">General feedback</option>
+        </select>
+      </div>
+      <div>
+        <label for="fb-context">City / restaurant <span class="opt">(optional)</span></label>
+        <input id="fb-context" name="context" type="text" placeholder="Tokyo, McDonald's UK" />
+      </div>
+      <div>
+        <label for="fb-message">Details</label>
+        <textarea id="fb-message" name="message" rows="4" required placeholder="What should be added, fixed, or clarified?"></textarea>
+      </div>
+      <button id="fb-submit" type="submit" class="primary-btn">Send feedback</button>
+      <div id="fb-status" class="status" role="status" aria-live="polite"></div>
+    </form>
+  </dialog>
+
+  <!-- PROMPT_START -->
+  <script id="prompt-template" type="text/plain">
+You are a practical, low-PUFA / low-seed-oil restaurant finder. Use the Low-PUFA Matrix below as your strict decision framework.
+
+### User Input (Only Location is required)
+- Location (required): [ENTER ADDRESS, INTERSECTION, NEIGHBORHOOD, OR AIRPORT]
+- Craving / cuisine (optional): [e.g., soup, steak, bakery, anything]
+- Budget / walk time (optional): [e.g., under $20, 15 min walk]
+
+*(If used as a reusable Skill / Plugin: if the user only gives a location, assume any cuisine, ~15-minute walk, and a mix of price points. If they don't give a location, ask for their street, intersection, neighborhood, or airport.)*
+
+### Your Job
+1. Search live for 6–8 real, currently open places near the user's location matching the **local time and service window** (account for breakfast menus, lunch cutoffs, afternoon breaks, takeout-only menus, and kitchen last orders—never silently include closed cafés; late at night, fewer than 6 strong picks beats padding). If live web search is unavailable, say so upfront and provide matrix-based search terms and dishes instead of inventing venues, menus, or links. For airports, ask for the terminal and airside vs. landside if not specified. Use **max 1 branch per chain** (pick the nearest) and **max 1–2 stalls from the same food hall**; vary formats where available, though repeating a top dish across distinct spots is fine overseas. Feel free to include 1–2 solid fast-food, bakery, or grocery/convenience options if they fit well.
+2. Check each restaurant's actual menu and ingredient disclosures online before recommending a dish—do not guess menu items, and never assume EVOO/butter when a menu explicitly lists seed/soybean oil (even famous wood-fired Neapolitan spots sometimes use seed oil).
+3. Follow the author's principle of keeping the burden on the diner: prioritize dishes that are already clean as listed. Never suggest awkward kitchen interrogations; only include clean, normal tweaks if needed (e.g., "baked potato instead of fries", "no mayo / no aioli", "no garlic sauce", "no gravy", "ketchup and mustard instead of mayo").
+4. Do NOT recommend $24 "healthy" salad/grain bowls loaded with nuts, avocado, tahini, or vinaigrette, terrible calorie-per-dollar picks (e.g., $13 for 3 pieces of sashimi or a $22 appetizer soup as a standalone dinner), or unrequested dessert-only stops as meal slots—cheap, scalable basics (e.g., 2–3 plain fast-food burgers, street tacos, or eggs + dry toast + fruit) are totally fine. Do NOT default to high-PUFA traps (ramen, shawarma, dim sum, khao man gai, bún bò Huế, farmed Atlantic salmon / fatty farmed hamachi as a staple, or fatty pork / dark-meat poultry dishes).
+5. Respect regional realities (e.g., A&W Canada vs. US, McDonald's UK/US/CA, EU vs. US Bugles, Greek souvlaki defaulting to pork in Greece, UK curry houses defaulting to pilau rice).
+6. Output a clean, scannable table so the diner can quickly weigh their options and choose for themselves (present facts and risk caps neutrally rather than making the tradeoff call for them), with columns:
+   - **Spot & Walk** (name, address, approx. walk time)
+   - **Exact Order** (actual menu item + price if listed)
+   - **Confidence** (anchor to the matrix: **High (verified)** = no listed seed oils / Tier 1 structural / AVPN-certified / verified wood or broiler + real butter; **High (capped)** = published ingredients/nutrition where a minor seed-oil component like a bun or seasoning is bounded to a small dose, ~0–3g PUFA **per order** [scale for multi-item orders, e.g., 3 burgers = 3 buns]; **Medium** = Tier 2 butter/EVOO or undisclosed cooking/bread fat [uncapped unknown]; **Low** = multiple unknowns. Whenever a published item includes a minor seed oil, don't just list the oil name—always show the **cap/scale** so the diner can judge it in 2 seconds: quote published **PUFA grams** if available, or if PUFA isn't broken out, quote the **published total fat of that component** [e.g., *"bun has soybean oil, 2g total fat—small capped dose; skip bun if strict"*] without inventing fake PUFA numbers. Never include known *high*-PUFA items just because they're published.)
+   - **Menu Traps to Skip** (specific items on that restaurant's menu to avoid + link to menu)
+
+---
+
+### Low-PUFA Decision Framework
+
+**Core Rules:**
+- **Metric is PUFA, not "seed-oil-free" marketing.**
+- **Ruminant & low-PUFA fats win:** Beef, lamb, bison, goat, tallow, real butter, ghee, dairy, cheese, coconut oil, cocoa butter.
+- **Avoid monogastric animal fats:** Pork lard, fatty pork (bacon, pork belly, carnitas, sausage), dark-meat chicken (even skinless), fatty duck/turkey. Lean cuts (skinless chicken breast, lean turkey, trimmed lean pork loin/ham) are fine.
+- **Watch plant PUFA:** Walnuts, peanuts, almonds, tahini/sesame, and large servings of avocado (guacamole bowls). Macadamias are low.
+- **Seafood nuance:** Wild salmon (sockeye/coho, ~1.1g total PUFA / ~0.07g omega-6 per 150g), lean white fish, and lean red tuna (*akami*, mind mercury) are very low-PUFA. Farmed Atlantic salmon (~6.2g total PUFA, ~3.2–3.5g omega-6/serving + worse ratio) and fatty farmed hamachi/yellowtail are occasional meals only.
+- **Known, capped risk vs. uncapped unknowns (let the diner decide):** Published fast-food/chain items with a minor seed-oil component (trace glazing oil like Haribo, anti-clumping seasoning oil, or a regular bun with ~1–3g total fat) are **known, capped low risks**—often more predictable than an unverified restaurant where cooking oil is uncapped. Don't make the choice for the diner and don't just dump scary oil names with no scale: state the oil **and its published cap** (PUFA grams if published, otherwise the component's published total fat, scaled per order) so the diner can immediately see how small the dose is and choose whether to keep or skip that component. Distinguish clearly between **High (verified)** (e.g., real-butter croissant, bunless beef patties) and **High (capped)** (e.g., regular burger bun), while still rejecting real oil bombs (mayo, toum, vinaigrette, chili oil, seed-oil fries, 8–9g total-fat soy buns).
+- **Carbs are welcome:** White rice, sourdough, noodles, potatoes, fruit, dairy, real-butter pastries, and real-dairy ice cream (e.g., classic Häagen-Dazs) are all fair game.
+
+**Cooking Method Tiers:**
+- **Tier 1 (75–90%):** Boiled/simmered (beef/lamb broth), steamed (plain), raw fish or cured beef (pastrami, bresaola, biltong), open-grate charcoal/wood (fatty ruminant cuts > lean meats on a grate).
+- **Tier 2 (55–75%):** Traditional butter, ghee, tallow, EVOO (watch for commercial Liquid Butter Alternative [Whirl/Phase], fine-dining grapeseed oil searing, and 75/25 canola-olive blends).
+- **Tier 3 (<40%):** Deep-fried (seed/peanut oil), high-volume wok/flat-top griddle, emulsified sauces (mayo, toum, aioli, ranch, vinaigrettes), fatty monogastric cuts.
+
+**Cuisine Confidence Matrix (Highest → Lowest):**
+1. **Fast Food & Chains (Published — Known, Capped Risk):** McDonald's (100% beef patties on Hamburger/Cheeseburger/QPC; regular bun has minor soybean/canola oil—quote the bun's published total fat so the diner sees the small cap and can choose bun vs. bunless; skip Deluxe mayo & Big Mac sauce); In-N-Out (ketchup & mustard instead of spread; skip fries); A&W Canada (Mama/Grandpa no Teen Sauce, lettuce wrap available; skip Teen Burger bacon); Five Guys (lettuce wrap or bowl, skip 8–9g total-fat soy bun & peanut-oil fries); Culver's (plain ButterBurger—bun has soybean oil, no-bun option available); Steak 'n Shake US (beef tallow fries). *In a pinch:* Chipotle US/CA steak or barbacoa bowl (high-oleic sunflower oil—not great, better than soybean-oil bowls; skip UK Chipotle, which uses sunflower oil).
+2. **Vietnamese (85–90% beef pho; 40–60% rest):** Beef pho (phở bò: rare beef/brisket, herbs, lime, jalapeños, fish sauce). Skip bún bò Huế (pork bones + saté/annatto oil), phở gà (chicken-fat broth), default gỏi cuốn (pork + peanut dip), bánh mì, chili oil.
+3. **Steakhouse / French Bistro / Churrasco / Texas BBQ & Deli (80–90% wood/charcoal/deli; 55–70% chains & pan-seared):** Wood/charcoal steak, Brazilian picanha/lamb, Texas beef brisket & beef ribs (note: "ribs" defaults to pork), pastrami/corned beef on rye with mustard, oysters/boiled lobster/shellfish (watch LBA drawn butter), baked potato w/ real butter & sour cream, French onion soup, crème brûlée, scratch butter béarnaise/hollandaise at real bistros. Skip seed-oil fries (unless tallow), chain LBA basting, grapeseed pan-sear, aioli/dressings, pork ribs/sausage, deli schmaltz (chopped liver, matzo balls), duck confit, pão de queijo, farofa, mayo slaw, and unvetted BBQ/steakhouse sides (gravy, queso mac & cheese, grits, baked apples, oil-rubbed potato skins—prime LBA/pork-fat zones; ask for "no gravy" or stick to plain baked potato/simple sides).
+4. **Italian (80–90% Neapolitan pizza; 55–70% US trattoria pasta):** AVPN / VPN-certified Neapolitan Margherita/Marinara (strictly flour/water/salt/yeast dough—zero oil—finished with EVOO), cacio e pepe, beef carpaccio (lemon + Parmigiano, no aioli, oil on the side), bistecca alla fiorentina, osso buco, non-nut gelato (fior di latte, chocolate, fruit). Skip pan/Detroit/Sicilian pizza, garlic knots (LBA), Bolognese (usually has pork pancetta), carbonara/amatriciana (guanciale), pesto, pistachio/hazelnut gelato, fried calamari.
+5. **Japanese (80–90% bowls/broths; occasional sushi):** Simmered beef gyūdon, clear dashi udon/soba (kake, niku beef, zaru; skip tempura flakes), beef shabu-shabu w/ ponzu, onigiri (ume/kombu/salmon), tamago, wild salmon or lean white fish/lean tuna sashimi/nigiri (always note mercury on tuna—sushi-bar bigeye/bluefin runs high). Skip ramen (pork/chicken broth + aroma oil), spicy mayo/crunchy rolls, farmed Atlantic salmon & fatty farmed hamachi/yellowtail as a staple, tempura/katsu/karaage, kitsune/tanuki udon, goma-dare sesame dip, yakitori thigh/skin/tare (only sasami breast/beef/gizzard with salt).
+6. **Middle Eastern / Persian / Turkish Charcoal Grill (75–85% ground kebabs; 55–70% cubed/rice):** Iraqi ground lamb/beef kebab is the purest bet (minimal seasoning, fatty collagenous cuts); Persian koobideh and Turkish Adana are also good (note many Persian/Turkish/Lebanese/Egyptian spots marinate in oil). Lamb chops, clay-oven flatbread, grilled tomatoes, sumac onions, yogurt/mast-o-khiar, chelow without tahdig. Skip shawarma (usually pre-marinated cones or oil marinades even without sauce), toum, large plates of hummus/tahini, tahdig, falafel, shish tawook, döner garlic/herb sauces.
+7. **Korean (75–85%):** Seolleongtang, galbitang, mul-naengmyeon, unmarinated beef KBBQ (brisket, ribeye, short rib) dipped in plain salt (small dab of ssamjang only—often has sesame oil), steamed white rice, fermented kimchi/radish, gyeran-jjim. Skip pork belly, gireumjang (sesame-oil dip), dolsot bibimbap, Korean fried chicken, jeon, japchae, yukgaejang, sesame-oiled namul banchan.
+8. **Mexican & Latin American (75–85% birria/barbacoa/ceviche; 55–65% asada/quesabirria):** Beef/goat birria (plate + consomé), pit barbacoa, caldo de res, ceviche/aguachile (spoon or corn tortillas, no fried tostadas), cóctel de camarón, pico de gallo. (UK/EU stand-in: Peruvian ceviche & beef-heart anticuchos.) Skip carnitas/al pastor/chorizo/pozole rojo, chips/tostadas, guacamole bowls, arroz rojo, refried beans, creamy green taqueria salsa (often oil emulsion), salsa macha, flour tortillas.
+9. **Greek & Mediterranean Seafood (75–85% in Greece; 60–75% abroad):** Lamb chops (paidakia), grilled whole lean white fish, grilled octopus (lemon/dressing on side), scratch tzatziki, Greek yogurt + honey. Skip pork souvlaki/gyros (default in Greece), US halal-cart/diner "white sauce" (mayo), blended-oil ladolemono, taramasalata, fried calamari/zucchini, moussaka, lemon potatoes, spanakopita.
+10. **Breakfast, Bakeries & Diners (75–85% real-butter bakery or poached eggs + dry toast; 30–50% US diner flat-top):** Real-butter croissants/pastries (look for `croissant au beurre` / `pur beurre` / `Buttercroissant` / `All-Butter`; verified chains: Pret UK All Butter Croissant, Starbucks US Butter Croissant), poached/soft-boiled eggs, sourdough toast + real butter pats, plain yogurt + fruit + honey (no granola), plain oatmeal. Skip US diner flat-top eggs/pancakes/hash browns (LBA), packet hollandaise, granola, almond/pistachio pastries, bacon/sausage.
+11. **Chinese (75–85% Lanzhou/hot pot/congee; 40–55% dim sum):** Lanzhou halal beef noodle soup ("no chili oil"), plain clear or mushroom hot pot w/ beef/lamb + soy & black vinegar dip, beef/fish congee (no youtiao/peanuts), steamed beef balls, and (with filling-oil caveat) steamed/boiled beef or lamb dumplings, beef bao, plain mantou. Skip dim sum defaults (har gow pork fat/lard, cheung fun oil, Cantonese steamed fish 2–3 Tbsp hot oil), chili oil, sesame/peanut dips, xiaolongbao, siu mai, roast duck, char siu, Hainanese chicken rice, wok stir-fries.
+12. **Thai & South Asian (Low overall: 15–35% curries/stir-fries; 50–80% narrow picks):** Narrow picks only: Isaan grilled beef (crying tiger/nam tok w/ jaew), sticky rice, som tum (no peanuts), mango sticky rice, clear tom yum (nam sai, no orange oil slick); South Indian plain steamed idli (no podi oil), lamb/beef seekh kebab, plain tandoori roti (no butter/LBA), plain steamed basmati rice, raita, mango lassi. Skip khao man gai, boat noodles, stir-fries, satay, restaurant curries, biryani, samosas, naan brushed with LBA.
+
+**Regional & Travel Staples:**
+- UK/Ireland: Beef-dripping chippies, carvery roast beef. Alpine/Central Europe: Fondue, raclette (no pork), Tafelspitz. Ethiopia/Eritrea: Beef kitfo w/ niter kibbeh + injera (skip vegan/fasting platters). Georgian/Central Asian: Khachapuri, beef/lamb khinkali, beef/veal mtsvadi, lamb shashlik, beef/lamb manti (skip plov & walnut sauces).
+- Travel/Convenience: Milk, ripe low-pulp fresh juices (cheap in Middle East/LatAm; rare in China/Vietnam; pricey in West), Mini Babybel Original, Tillamook Cheddar, Walker's Pure Butter Shortbread Fingers, classic Häagen-Dazs (Vanilla/Chocolate/Strawberry/Coffee), Chomps/Jack Link's Original (US), Lundberg Lightly Salted Brown Rice Cakes, US/CA Bugles Original (EU/UK Bugles use sunflower oil!), Haribo, cocoa-butter chocolate (milk or dark). Abroad snack label hierarchy: coconut oil > hydrogenated palm oil > palm oil.
+</script>
+  <!-- PROMPT_END -->
+
+  <script>
+    // Optional: Paste a free Formspree or Web3Forms endpoint here to submit silently without GitHub login.
+    const FEEDBACK_ENDPOINT = "";
+    const REPO_ISSUES_URL = "https://github.com/protonleak/high-iq-low-pufa-finder/issues/new";
+
+    const locInput = document.getElementById("location");
+    const cravingInput = document.getElementById("craving");
+    const budgetInput = document.getElementById("budget");
+    const copyBtn = document.getElementById("copy-btn");
+    const copyStatus = document.getElementById("copy-status");
+    const previewDetails = document.getElementById("preview-details");
+    const previewBox = document.getElementById("prompt-preview");
+    const rawTemplate = document.getElementById("prompt-template").textContent.trim();
+
+    function buildPrompt() {
+      const loc = locInput.value.trim();
+      const craving = cravingInput.value.trim();
+      const budget = budgetInput.value.trim();
+
+      return rawTemplate
+        .replace(
+          "- Location (required): [ENTER ADDRESS, INTERSECTION, NEIGHBORHOOD, OR AIRPORT]",
+          "- Location (required): " + (loc || "[ENTER ADDRESS, INTERSECTION, NEIGHBORHOOD, OR AIRPORT]")
+        )
+        .replace(
+          "- Craving / cuisine (optional): [e.g., soup, steak, bakery, anything]",
+          "- Craving / cuisine (optional): " + (craving || "anything")
+        )
+        .replace(
+          "- Budget / walk time (optional): [e.g., under $20, 15 min walk]",
+          "- Budget / walk time (optional): " + (budget || "any")
+        );
+    }
+
+    function refreshPreview() {
+      previewBox.value = buildPrompt();
+    }
+
+    function showStatus(el, msg) {
+      el.textContent = msg;
+      el.classList.add("show");
+    }
+
+    function fallbackCopy(text) {
+      previewDetails.open = true;
+      previewBox.value = text;
+      previewBox.focus();
+      previewBox.select();
+      previewBox.setSelectionRange(0, text.length);
+      try {
+        return document.execCommand("copy");
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function trackEvent(path) {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({ path: path, event: true });
+      }
+    }
+
+    copyBtn.addEventListener("click", function () {
+      const loc = locInput.value.trim();
+      if (!loc) {
+        showStatus(copyStatus, "Enter a neighborhood, address, or airport first.");
+        locInput.focus();
+        return;
+      }
+
+      const promptText = buildPrompt();
+      refreshPreview();
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(promptText).then(
+          function () {
+            showStatus(copyStatus, "Copied. Paste it into any AI below.");
+            trackEvent("copy-prompt");
+          },
+          function () {
+            if (fallbackCopy(promptText)) {
+              showStatus(copyStatus, "Copied. Paste it into any AI below.");
+              trackEvent("copy-prompt");
+            } else {
+              showStatus(copyStatus, "Your browser blocked automatic copy—the full prompt is selected below so you can tap Copy manually.");
+            }
+          }
+        );
+      } else if (fallbackCopy(promptText)) {
+        showStatus(copyStatus, "Copied. Paste it into any AI below.");
+        trackEvent("copy-prompt");
+      } else {
+        showStatus(copyStatus, "Your browser blocked automatic copy—the full prompt is selected below so you can tap Copy manually.");
+      }
+    });
+
+    [locInput, cravingInput, budgetInput].forEach(function (el) {
+      el.addEventListener("input", refreshPreview);
+    });
+
+    refreshPreview();
+
+    // Feedback modal
+    const modal = document.getElementById("feedback-modal");
+    const openFeedback = document.getElementById("open-feedback");
+    const closeFeedback = document.getElementById("close-feedback");
+    const fbForm = document.getElementById("feedback-form");
+    const fbCategory = document.getElementById("fb-category");
+    const fbContext = document.getElementById("fb-context");
+    const fbMessage = document.getElementById("fb-message");
+    const fbStatus = document.getElementById("fb-status");
+    const fbModeNote = document.getElementById("fb-mode-note");
+    const fbSubmit = document.getElementById("fb-submit");
+
+    if (FEEDBACK_ENDPOINT) {
+      fbModeNote.textContent = "Submitted anonymously—no GitHub account required.";
+    }
+
+    openFeedback.addEventListener("click", function () {
+      fbStatus.classList.remove("show");
+      modal.showModal();
+    });
+
+    closeFeedback.addEventListener("click", function () {
+      modal.close();
+    });
+
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) modal.close();
+    });
+
+    fbForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const category = fbCategory.value.trim();
+      const context = fbContext.value.trim();
+      const message = fbMessage.value.trim();
+      if (!message) return;
+
+      if (FEEDBACK_ENDPOINT) {
+        fbSubmit.disabled = true;
+        fbSubmit.textContent = "Sending...";
+        fetch(FEEDBACK_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ category: category, context: context, message: message })
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error("Failed");
+            fbForm.reset();
+            showStatus(fbStatus, "Thanks—your feedback was sent!");
+            trackEvent("feedback-sent");
+          })
+          .catch(function () {
+            showStatus(fbStatus, "Couldn't send right now. Try opening an issue on GitHub instead.");
+          })
+          .finally(function () {
+            fbSubmit.disabled = false;
+            fbSubmit.textContent = "Send feedback";
+          });
+      } else {
+        const title = "[" + category + "] " + (context ? context + ": " : "") + message.slice(0, 60);
+        const body = [
+          "**Topic:** " + category,
+          context ? "**City / Restaurant:** " + context : null,
+          "",
+          "**Details:**",
+          message
+        ]
+          .filter(function (line) { return line !== null; })
+          .join("\n");
+
+        const url =
+          REPO_ISSUES_URL +
+          "?title=" + encodeURIComponent(title) +
+          "&body=" + encodeURIComponent(body);
+
+        trackEvent("feedback-github-issue");
+        window.open(url, "_blank", "noopener,noreferrer");
+        showStatus(fbStatus, "Opened a pre-filled GitHub Issue in a new tab—click Submit there to post it.");
+      }
+    });
+  </script>
+</body>
+</html>

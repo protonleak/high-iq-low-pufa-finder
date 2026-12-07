@@ -1,0 +1,11 @@
+{
+  "name": "low-pufa-finder",
+  "version": "1.0.0",
+  "description": "Find real, currently open, menu-checked low-PUFA and low-seed-oil restaurants near any address, neighborhood, or airport using a probabilistic cooking-method and cuisine matrix.",
+  "author": "protonleak",
+  "homepage": "https://protonleak.github.io/high-iq-low-pufa-finder/",
+  "repository": "https://github.com/protonleak/high-iq-low-pufa-finder",
+  "skills": [
+    "skills/low-pufa-finder"
+  ]
+}

@@ -4,15 +4,18 @@ A practical, probabilistic guide to eating low-PUFA and low-seed-oil in any city
 
 ## What's Inside
 
-| File | What it is |
+| File / Link | What it is |
 | :--- | :--- |
+| **[Web Launcher](https://protonleak.github.io/high-iq-low-pufa-finder/)** | **Fastest way to use it** — Enter any neighborhood or airport, tap **Copy Search Prompt**, and paste into ChatGPT, Gemini, Claude, Perplexity, or Grok. |
 | **[`matrix.md`](matrix.md)** | **The Full Guide** — Core principles, the cooking method hierarchy, 12 cuisine breakdowns ordered by confidence, Google Maps search terms, travel/airport staples, and a PUFA dose cheat sheet. |
-| **[`finder-prompt.md`](finder-prompt.md)** | **AI Restaurant Finder Prompt** — Copy-paste into ChatGPT, Gemini, Claude, Perplexity, or Grok (or set up as a Custom GPT / Gemini Gem) with any address or airport to get live, menu-checked picks using the matrix. |
+| **[`finder-prompt.md`](finder-prompt.md)** | **AI Restaurant Finder Prompt** — The standalone System Prompt block to copy-paste into any web-enabled AI chat. |
+| **[`skills/low-pufa-finder/`](skills/low-pufa-finder/)** | **Agent Skill & Plugin Package** — Standard `SKILL.md` + full `references/matrix.md` bundle (with [`plugin.json`](plugin.json)) for ChatGPT Plugins/Skills, Gemini Skills, Claude Skills, and Codex. |
 
 ## Quick Start
 
-1. **Browsing yourself:** Open [`matrix.md`](matrix.md) and jump to the cuisine you're craving (or the [Travel & Airport Mode](matrix.md#travel--airport-mode) section).
-2. **Finding spots near you right now:** Open [`finder-prompt.md`](finder-prompt.md), copy the **System Prompt** block, paste it into any web-enabled AI chat (or save it as a Custom GPT / Gemini Gem), and enter your location.
+1. **Finding spots near you right now (fastest):** Open the **[Web Launcher](https://protonleak.github.io/high-iq-low-pufa-finder/)**, enter your location, copy the generated prompt, and paste it into any web-enabled AI chat (enable Web Search if there's a toggle).
+2. **Browsing yourself:** Open [`matrix.md`](matrix.md) and jump to the cuisine you're craving (or the [Travel & Airport Mode](matrix.md#travel--airport-mode) section).
+3. **Installing as a reusable Skill:** Import [`skills/low-pufa-finder/`](skills/low-pufa-finder/) into Claude Skills, Gemini Skills, or ChatGPT Skills/Plugins. *(Maintainers: run `python3 scripts/sync.py --zip` after editing `finder-prompt.md` or `matrix.md` to refresh `index.html`, the skill folder, and `dist/low-pufa-finder-plugin.zip`.)*
 
 ## Contributing & Feedback
 
