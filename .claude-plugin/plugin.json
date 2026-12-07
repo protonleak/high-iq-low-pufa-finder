@@ -8,7 +8,12 @@
   },
   "homepage": "https://protonleak.github.io/high-iq-low-pufa-finder/",
   "repository": "https://github.com/protonleak/high-iq-low-pufa-finder",
-  "skills": [
-    "skills/low-pufa-finder"
+  "license": "MIT",
+  "keywords": [
+    "low-pufa",
+    "seed-oil-free",
+    "restaurants",
+    "food",
+    "travel"
   ]
 }

@@ -1,6 +1,7 @@
 ---
 name: low-pufa-finder
 description: Use when the user asks to find low-PUFA, low-seed-oil, or seed-oil-free restaurants, takeout, bakeries, or airport food near any address, intersection, neighborhood, or airport. Searches live menus and hours and outputs a scannable table with confidence tiers and menu traps.
+argument-hint: "[location] [craving] [budget]"
 ---
 
 # Low-PUFA / Low-Seed-Oil Restaurant Finder

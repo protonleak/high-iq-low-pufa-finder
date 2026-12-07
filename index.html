@@ -301,6 +301,11 @@
       font-size: 0.92rem;
       font-weight: 500;
       text-decoration: none;
+      padding: 0;
+      border: 0;
+      background: none;
+      font-family: inherit;
+      cursor: pointer;
     }
 
     .arr {
@@ -406,6 +411,74 @@
       flex-direction: column;
       gap: 12px;
     }
+
+    a.primary-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .skill-steps {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--cream-soft);
+    }
+
+    .skill-steps strong {
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    .cmd-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--field);
+    }
+
+    .cmd-row code {
+      flex: 1;
+      min-width: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--cream);
+    }
+
+    .copy-mini {
+      flex: none;
+      padding: 4px 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: rgba(243, 239, 228, 0.08);
+      color: var(--cream);
+      font: inherit;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .copy-mini:hover {
+      background: rgba(243, 239, 228, 0.16);
+    }
+
+    .skill-section-label {
+      margin: 4px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -460,7 +533,7 @@
 
     <div class="links-strip">
       <a class="resource-card" href="https://github.com/protonleak/high-iq-low-pufa-finder/blob/main/matrix.md" target="_blank" rel="noopener noreferrer">Read the matrix <span class="arr">↗</span></a>
-      <a id="download-skill" class="resource-card" href="downloads/low-pufa-finder-skill.zip" download title="Upload to Claude, ChatGPT, Gemini, or Codex skills, then just message a location">Download as an agent skill <span class="arr">↓</span></a>
+      <button id="open-skill" type="button" class="resource-card">Install as an agent skill <span class="arr">↓</span></button>
       <a class="resource-card" href="https://github.com/protonleak/high-iq-low-pufa-finder" target="_blank" rel="noopener noreferrer">GitHub <span class="arr">↗</span></a>
     </div>
 
@@ -470,6 +543,39 @@
     </footer>
   </main>
 
+
+  <dialog id="skill-modal" aria-labelledby="skill-title">
+    <div class="modal-head">
+      <h2 id="skill-title">Install as a reusable Skill</h2>
+      <button id="close-skill" type="button" class="close-btn" aria-label="Close">&times;</button>
+    </div>
+    <p class="modal-note">Includes the full decision matrix. Works in Claude, ChatGPT, Gemini, Claude Code, and Codex.</p>
+    <div class="stack">
+      <button id="download-skill" type="button" class="primary-btn">Download low-pufa-finder-skill.zip</button>
+      <div id="skill-status" class="status" role="status" aria-live="polite"></div>
+
+      <ol class="skill-steps">
+        <li>Upload the zip in <strong>Claude</strong> (Settings → Capabilities → Skills), <strong>ChatGPT</strong> (Profile → Skills → Add), or <strong>Gemini</strong> (Customize → Skills → Upload).</li>
+        <li>
+          Run it anytime with a location (<code>/</code> in Claude &amp; Gemini, <code>@</code> in ChatGPT):
+          <div class="cmd-row">
+            <code id="skill-cmd-slash">/low-pufa-finder SoHo, NYC</code>
+            <button type="button" class="copy-mini" data-copy-target="skill-cmd-slash">Copy</button>
+          </div>
+        </li>
+      </ol>
+
+      <div class="skill-section-label">Claude Code / Codex / Gemini CLI (no download needed)</div>
+      <div class="cmd-row" style="margin-top: 0;">
+        <code id="skill-cmd-cli">npx skills add protonleak/high-iq-low-pufa-finder</code>
+        <button type="button" class="copy-mini" data-copy-target="skill-cmd-cli">Copy</button>
+      </div>
+      <div class="cmd-row" style="margin-top: 0;">
+        <code id="skill-cmd-plugin">/plugin marketplace add protonleak/high-iq-low-pufa-finder</code>
+        <button type="button" class="copy-mini" data-copy-target="skill-cmd-plugin">Copy</button>
+      </div>
+    </div>
+  </dialog>
 
   <dialog id="feedback-modal" aria-labelledby="fb-title">
     <div class="modal-head">
@@ -657,12 +763,164 @@ You are a practical, low-PUFA / low-seed-oil restaurant finder. Use the Low-PUFA
       }
     });
 
+    // Skill install modal
+    const skillModal = document.getElementById("skill-modal");
+    const openSkill = document.getElementById("open-skill");
+    const closeSkill = document.getElementById("close-skill");
     const downloadSkill = document.getElementById("download-skill");
+    const skillCmdSlash = document.getElementById("skill-cmd-slash");
+
+    function updateSkillSlashCmd() {
+      const loc = locInput.value.trim();
+      skillCmdSlash.textContent = "/low-pufa-finder " + (loc || "SoHo, NYC");
+    }
+
+    function openSkillModal() {
+      updateSkillSlashCmd();
+      if (!skillModal.open) skillModal.showModal();
+    }
+
+    function closeSkillModal() {
+      skillModal.close();
+      if (window.location.hash === "#skill" && history.replaceState) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    }
+
+    openSkill.addEventListener("click", function () {
+      openSkillModal();
+      trackEvent("open-skill-modal");
+    });
+
+    closeSkill.addEventListener("click", closeSkillModal);
+
+    skillModal.addEventListener("click", function (e) {
+      if (e.target === skillModal) closeSkillModal();
+    });
+
+    const skillStatus = document.getElementById("skill-status");
+
+    function buildStoreZip(entries) {
+      const enc = new TextEncoder();
+      const crcTable = new Uint32Array(256);
+      for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        crcTable[n] = c >>> 0;
+      }
+      function crc32(bytes) {
+        let c = 0xffffffff;
+        for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+        return (c ^ 0xffffffff) >>> 0;
+      }
+
+      const locals = [];
+      const centrals = [];
+      let offset = 0;
+
+      entries.forEach(function (entry) {
+        const nameBytes = enc.encode(entry.name);
+        const dataBytes = enc.encode(entry.content);
+        const crc = crc32(dataBytes);
+        const size = dataBytes.length;
+
+        const local = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(local.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        local.set(nameBytes, 30);
+        locals.push(local, dataBytes);
+
+        const central = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(central.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint32(42, offset, true);
+        central.set(nameBytes, 46);
+        centrals.push(central);
+
+        offset += local.length + dataBytes.length;
+      });
+
+      const centralSize = centrals.reduce(function (s, a) { return s + a.length; }, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+
+      return new Blob(locals.concat(centrals, [eocd]), { type: "application/zip" });
+    }
+
     if (downloadSkill) {
       downloadSkill.addEventListener("click", function () {
-        trackEvent("download-skill");
+        downloadSkill.disabled = true;
+        downloadSkill.textContent = "Building zip...";
+        skillStatus.classList.remove("show");
+
+        Promise.all([
+          fetch("skills/low-pufa-finder/SKILL.md").then(function (r) { if (!r.ok) throw new Error("SKILL.md"); return r.text(); }),
+          fetch("skills/low-pufa-finder/references/matrix.md").then(function (r) { if (!r.ok) throw new Error("matrix.md"); return r.text(); })
+        ])
+          .then(function (files) {
+            const blob = buildStoreZip([
+              { name: "low-pufa-finder/SKILL.md", content: files[0] },
+              { name: "low-pufa-finder/references/matrix.md", content: files[1] }
+            ]);
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "low-pufa-finder-skill.zip";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+            trackEvent("download-skill");
+          })
+          .catch(function () {
+            showStatus(skillStatus, "Couldn't build zip locally—download directly from GitHub or use the CLI command below.");
+          })
+          .finally(function () {
+            downloadSkill.disabled = false;
+            downloadSkill.textContent = "Download low-pufa-finder-skill.zip";
+          });
       });
     }
+
+    skillModal.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const target = document.getElementById(btn.getAttribute("data-copy-target"));
+        if (!target) return;
+        const text = target.textContent.trim();
+        const done = function () {
+          const prev = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = prev; }, 1400);
+          trackEvent("copy-skill-cmd");
+        };
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(done, function () {});
+        }
+      });
+    });
+
+    if (window.location.hash === "#skill") {
+      openSkillModal();
+    }
+    window.addEventListener("hashchange", function () {
+      if (window.location.hash === "#skill") openSkillModal();
+    });
 
     [locInput, cravingInput, budgetInput].forEach(function (el) {
       el.addEventListener("input", refreshPreview);

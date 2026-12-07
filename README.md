@@ -9,15 +9,25 @@ A practical probabilistic guide to eating low-PUFA and low-seed-oil in any city 
 | **[Web Launcher](https://protonleak.github.io/high-iq-low-pufa-finder/)** | **Fastest way to use it** — Enter any neighborhood or airport, tap **Copy prompt**, and paste into ChatGPT, Gemini, Claude, Perplexity, or Grok. |
 | **[`matrix.md`](matrix.md)** | **The Full Guide** — Core principles, the cooking method hierarchy, 12 cuisine breakdowns ordered by confidence, Google Maps search terms, travel/airport staples, and a PUFA dose cheat sheet. |
 | **[`finder-prompt.md`](finder-prompt.md)** | **AI Restaurant Finder Prompt** — The standalone System Prompt block to copy-paste into any web-enabled AI chat. |
-| **[`downloads/low-pufa-finder-skill.zip`](downloads/low-pufa-finder-skill.zip)** | **Agent Skill (download)** — One-file install for Claude, ChatGPT, Gemini, or Codex skills. Source lives in [`skills/low-pufa-finder/`](skills/low-pufa-finder/) (`SKILL.md` + full `references/matrix.md`), with a [`plugin.json`](plugin.json) manifest. |
+| **[Agent Skill / Plugin](https://protonleak.github.io/high-iq-low-pufa-finder/#skill)** | **One-click `.zip` download & CLI install** for Claude, ChatGPT, Gemini, Claude Code, and Codex. Source lives in [`skills/low-pufa-finder/`](skills/low-pufa-finder/) (`SKILL.md` + full `references/matrix.md`), with [`.claude-plugin/`](.claude-plugin/) manifests. |
 
 ## Quick Start
 
 1. **Finding spots near you right now (fastest):** Open the **[Web Launcher](https://protonleak.github.io/high-iq-low-pufa-finder/)**, enter your location, copy the generated prompt, and paste it into any web-enabled AI chat (enable Web Search if there's a toggle).
-2. **Browsing yourself:** Open [`matrix.md`](matrix.md) and jump to the cuisine you're craving (or the [Travel & Airport Mode](matrix.md#travel--airport-mode) section).
-3. **Installing as a reusable Skill:** Download [`low-pufa-finder-skill.zip`](downloads/low-pufa-finder-skill.zip) (also linked from the launcher) and upload it in your agent's skills settings (e.g., Claude → Settings → Capabilities → Skills), or unpack `low-pufa-finder/` into your agent's skills folder (e.g., `~/.claude/skills/` or `~/.codex/skills/`). Then just message a location, like *"SoHo, New York, craving soup under $20"*.
+2. **Installing as a reusable Skill / Plugin:**
+   - **Claude / ChatGPT / Gemini (App & Web):** Open the [Skill installer](https://protonleak.github.io/high-iq-low-pufa-finder/#skill) to download `low-pufa-finder-skill.zip`, upload it in your app's Skills settings, and run `/low-pufa-finder SoHo, NYC` (or `@low-pufa-finder` in ChatGPT).
+   - **Claude Code / Codex / Gemini CLI:**
+     ```bash
+     npx skills add protonleak/high-iq-low-pufa-finder
+     ```
+     Or in Claude Code:
+     ```text
+     /plugin marketplace add protonleak/high-iq-low-pufa-finder
+     /plugin install low-pufa-finder@high-iq-low-pufa-finder
+     ```
+3. **Browsing yourself:** Open [`matrix.md`](matrix.md) and jump to the cuisine you're craving (or the [Travel & Airport Mode](matrix.md#travel--airport-mode) section).
 
-*Maintainers: after editing `finder-prompt.md` or `matrix.md`, run `python3 scripts/sync.py` to refresh `index.html`, `skills/low-pufa-finder/`, and the downloadable zip.*
+*Maintainers: after editing `finder-prompt.md` or `matrix.md`, run `python3 scripts/sync.py` to refresh `index.html` and `skills/low-pufa-finder/`.*
 
 ## Contributing & Feedback
 

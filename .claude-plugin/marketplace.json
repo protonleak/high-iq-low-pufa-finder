@@ -1,0 +1,23 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "high-iq-low-pufa-finder",
+  "description": "High-IQ Low-PUFA / Low-Seed-Oil Restaurant Finder skill for Claude Code.",
+  "owner": {
+    "name": "protonleak",
+    "url": "https://github.com/protonleak"
+  },
+  "plugins": [
+    {
+      "name": "low-pufa-finder",
+      "source": "./",
+      "description": "Find real, currently open, menu-checked low-PUFA and low-seed-oil restaurants near any address, neighborhood, or airport.",
+      "version": "1.0.0",
+      "author": {
+        "name": "protonleak",
+        "url": "https://github.com/protonleak"
+      },
+      "homepage": "https://protonleak.github.io/high-iq-low-pufa-finder/",
+      "repository": "https://github.com/protonleak/high-iq-low-pufa-finder"
+    }
+  ]
+}
