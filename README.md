@@ -1,6 +1,6 @@
 # High-IQ Low-PUFA / Low-Seed-Oil Guide
 
-A practical, probabilistic guide to eating low-PUFA and low-seed-oil in any city—without paying the $24 "health-food" restaurant tax, without giving up carbs, and without making awkward kitchen requests.
+A practical probabilistic guide to eating low-PUFA and low-seed-oil in any city without paying the "health-food" tax, without giving up carbs, taking into account calorie-ROI, and without awkward or unfeasible kitchen requests.
 
 ## What's Inside
 
