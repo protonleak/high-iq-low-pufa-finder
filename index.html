@@ -328,7 +328,8 @@
       color: var(--cream-faint);
     }
 
-    footer a {
+    footer a,
+    .skill-update a {
       color: var(--cream);
       text-decoration-color: var(--cream-faint);
       text-underline-offset: 2px;
@@ -447,8 +448,7 @@
     .cmd-row code {
       flex: 1;
       min-width: 0;
-      overflow-x: auto;
-      white-space: nowrap;
+      overflow-wrap: anywhere;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.78rem;
       color: var(--cream);
@@ -478,6 +478,12 @@
       font-size: 0.78rem;
       font-weight: 500;
       color: var(--muted);
+    }
+
+    .skill-update {
+      margin: 4px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
   </style>
 </head>
@@ -533,12 +539,11 @@
 
     <div class="links-strip">
       <a class="resource-card" href="https://github.com/protonleak/high-iq-low-pufa-finder/blob/main/matrix.md" target="_blank" rel="noopener noreferrer">Read the matrix <span class="arr">↗</span></a>
-      <button id="open-skill" type="button" class="resource-card">Install as an agent skill <span class="arr">↓</span></button>
-      <a class="resource-card" href="https://github.com/protonleak/high-iq-low-pufa-finder" target="_blank" rel="noopener noreferrer">GitHub <span class="arr">↗</span></a>
+      <button id="open-skill" type="button" class="resource-card" aria-haspopup="dialog">Install skill</button>
     </div>
 
     <footer>
-      <span>by <a href="https://x.com/protonleak" target="_blank" rel="noopener noreferrer">protonleak</a></span>
+      <span>by protonleak on <a href="https://x.com/protonleak" target="_blank" rel="noopener noreferrer">X</a> and <a href="https://github.com/protonleak/high-iq-low-pufa-finder" target="_blank" rel="noopener noreferrer">GitHub</a></span>
       <button id="open-feedback" type="button" class="footer-btn">Feedback</button>
     </footer>
   </main>
@@ -549,31 +554,32 @@
       <h2 id="skill-title">Install as a reusable Skill</h2>
       <button id="close-skill" type="button" class="close-btn" aria-label="Close">&times;</button>
     </div>
-    <p class="modal-note">Includes the full decision matrix. Works in Claude, ChatGPT, Gemini, Claude Code, and Codex.</p>
+    <p class="modal-note">Install manually from GitHub. The skill includes the full decision matrix. The Claude directory listing is in review.</p>
     <div class="stack">
       <button id="download-skill" type="button" class="primary-btn">Download low-pufa-finder-skill.zip</button>
       <div id="skill-status" class="status" role="status" aria-live="polite"></div>
 
-      <ol class="skill-steps">
-        <li>Upload the zip in <strong>Claude</strong> (Settings → Capabilities → Skills), <strong>ChatGPT</strong> (Profile → Skills → Add), or <strong>Gemini</strong> (Customize → Skills → Upload).</li>
-        <li>
-          Run it anytime with a location (<code>/</code> in Claude &amp; Gemini, <code>@</code> in ChatGPT):
-          <div class="cmd-row">
-            <code id="skill-cmd-slash">/low-pufa-finder SoHo, NYC</code>
-            <button type="button" class="copy-mini" data-copy-target="skill-cmd-slash">Copy</button>
-          </div>
-        </li>
-      </ol>
+      <ul class="skill-steps">
+        <li><strong>Claude:</strong> Upload the zip under Customize → Skills. Skills require code execution to be enabled.</li>
+        <li><strong>Gemini:</strong> Unzip it and upload the <code>low-pufa-finder</code> folder under Skills → Create → Upload.</li>
+        <li><strong>ChatGPT:</strong> Eligible workspaces with skill uploads enabled can use Plugins → Skills → Add.</li>
+      </ul>
 
-      <div class="skill-section-label">Claude Code / Codex / Gemini CLI (no download needed)</div>
+      <div class="skill-section-label">Claude Code / Codex / Gemini CLI via npx</div>
       <div class="cmd-row" style="margin-top: 0;">
-        <code id="skill-cmd-cli">npx skills add protonleak/high-iq-low-pufa-finder</code>
+        <code id="skill-cmd-cli">npx skills add https://github.com/protonleak/high-iq-low-pufa-finder/tree/main/skills/low-pufa-finder</code>
         <button type="button" class="copy-mini" data-copy-target="skill-cmd-cli">Copy</button>
       </div>
+      <div class="skill-section-label">Claude Code plugin from GitHub</div>
       <div class="cmd-row" style="margin-top: 0;">
-        <code id="skill-cmd-plugin">/plugin marketplace add protonleak/high-iq-low-pufa-finder</code>
+        <code id="skill-cmd-marketplace">/plugin marketplace add protonleak/high-iq-low-pufa-finder</code>
+        <button type="button" class="copy-mini" data-copy-target="skill-cmd-marketplace">Copy</button>
+      </div>
+      <div class="cmd-row" style="margin-top: 0;">
+        <code id="skill-cmd-plugin">/plugin install low-pufa-finder@high-iq-low-pufa-finder</code>
         <button type="button" class="copy-mini" data-copy-target="skill-cmd-plugin">Copy</button>
       </div>
+      <p class="modal-note skill-update">For updates to manual installs, follow <a href="https://x.com/protonleak" target="_blank" rel="noopener noreferrer">@protonleak on X</a> or watch the <a href="https://github.com/protonleak/high-iq-low-pufa-finder" target="_blank" rel="noopener noreferrer">GitHub repo</a>.</p>
     </div>
   </dialog>
 
@@ -768,15 +774,8 @@ You are a practical, low-PUFA / low-seed-oil restaurant finder. Use the Low-PUFA
     const openSkill = document.getElementById("open-skill");
     const closeSkill = document.getElementById("close-skill");
     const downloadSkill = document.getElementById("download-skill");
-    const skillCmdSlash = document.getElementById("skill-cmd-slash");
-
-    function updateSkillSlashCmd() {
-      const loc = locInput.value.trim();
-      skillCmdSlash.textContent = "/low-pufa-finder " + (loc || "SoHo, NYC");
-    }
 
     function openSkillModal() {
-      updateSkillSlashCmd();
       if (!skillModal.open) skillModal.showModal();
     }
 
@@ -889,7 +888,7 @@ You are a practical, low-PUFA / low-seed-oil restaurant finder. Use the Low-PUFA
             trackEvent("download-skill");
           })
           .catch(function () {
-            showStatus(skillStatus, "Couldn't build zip locally—download directly from GitHub or use the CLI command below.");
+            showStatus(skillStatus, "Couldn't build the zip. Try again or use the CLI command below.");
           })
           .finally(function () {
             downloadSkill.disabled = false;
