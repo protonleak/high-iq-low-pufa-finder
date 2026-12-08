@@ -6,14 +6,14 @@ A practical probabilistic guide to eating low-PUFA and low-seed-oil in any city 
 
 | File / Link | What it is |
 | :--- | :--- |
-| **[Web Launcher](https://protonleak.github.io/high-iq-low-pufa-finder/)** | **Fastest way to use it** — Enter any neighborhood or airport, tap **Copy prompt**, and paste into ChatGPT, Gemini, Claude, Perplexity, or Grok. |
+| **[Web Launcher](https://protonleak.github.io/high-iq-low-pufa-finder/)** | Enter a neighborhood or airport and tap ChatGPT, Gemini, Claude, Perplexity, or Grok to copy the prompt and open that chat. |
 | **[`matrix.md`](matrix.md)** | **The Full Guide** — Core principles, the cooking method hierarchy, 12 cuisine breakdowns ordered by confidence, Google Maps search terms, travel/airport staples, and a PUFA dose cheat sheet. |
 | **[`finder-prompt.md`](finder-prompt.md)** | **AI Restaurant Finder Prompt** — The standalone System Prompt block to copy-paste into any web-enabled AI chat. |
 | **[Agent Skill / Plugin](https://protonleak.github.io/high-iq-low-pufa-finder/#skill)** | **`.zip` download and CLI install.** Source lives in [`skills/low-pufa-finder/`](skills/low-pufa-finder/) (`SKILL.md` + full `references/matrix.md`), with [`.claude-plugin/`](.claude-plugin/) manifests. |
 
 ## Quick Start
 
-1. **Finding spots near you right now (fastest):** Open the **[Web Launcher](https://protonleak.github.io/high-iq-low-pufa-finder/)**, enter your location, copy the generated prompt, and paste it into any web-enabled AI chat (enable Web Search if there's a toggle).
+1. **Finding spots near you:** Open the **[Web Launcher](https://protonleak.github.io/high-iq-low-pufa-finder/)**, enter your location, and tap an AI chat. Paste and send the prompt there. Use **Copy prompt** to take it to another web-enabled chat.
 2. **Installing a reusable skill or plugin manually:**
    - **Claude, Gemini, or ChatGPT with Skills enabled:** Open the [Skill installer](https://protonleak.github.io/high-iq-low-pufa-finder/#skill) for the download and upload steps. Then ask for low-PUFA restaurants near a location, such as SoHo, NYC.
    - **Claude Code / Codex / Gemini CLI:**
